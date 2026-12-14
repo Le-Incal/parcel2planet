@@ -116,7 +116,7 @@ t.check('the social card sets the title as the page does', function () {
 
 /* Cloudflare Pages serves only what `npm run build` writes to dist/: the page and what it needs, with the typefaces'
    licenses. The sources stay in the repository and are never in the build. */
-const SERVED = ['index.html', 'robots.txt', 'sitemap.xml', 'assets/favicon.svg', 'assets/og-image.png', 'assets/translationship.png',
+const SERVED = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets/favicon.svg', 'assets/og-image.png', 'assets/translationship.png',
   'assets/fonts/EB-Garamond-OFL.txt', 'assets/fonts/Sora-OFL.txt', 'assets/fonts/JetBrains-Mono-OFL.txt'];
 
 t.check('the build holds the page and what it needs, and nothing else', function () {
@@ -135,6 +135,9 @@ t.check('the build holds the page and what it needs, and nothing else', function
   if (extra.length) { bad.push('should not be served: ' + extra.join(', ')); }
   if (fsx.existsSync(px.join(out, 'index.html')) && fsx.readFileSync(px.join(out, 'index.html'), 'utf8') !== html) { bad.push('dist/index.html is not index.html'); }
   if (!/^dist\/$/m.test(read('.gitignore'))) { bad.push('.gitignore does not ignore dist/'); }
+  /* A missing address answers 404 with a short page that leads home, not the page itself. */
+  const nf = fsx.existsSync(px.join(out, '404.html')) ? fsx.readFileSync(px.join(out, '404.html'), 'utf8') : '';
+  if (nf && (!/<a href="\/">/.test(nf) || nf.length > 3000 || !/data-theme="dark"/.test(nf))) { bad.push('404.html should be short, dark like the page, and lead home'); }
   return bad.length === 0 || bad.join('; ');
 });
 
