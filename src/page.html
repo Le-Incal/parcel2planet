@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Parcel to Planet, by Kyle MertensMeyer</title>
+<meta name="description" content="What’s invisible, what’s connected, and how to see it. A book by Kyle MertensMeyer. Read the preface and the introduction.">
+<meta name="author" content="Kyle MertensMeyer">
+<link rel="canonical" href="https://parcel2planet.com/">
+
+<meta property="og:type" content="book">
+<meta property="og:title" content="Parcel to Planet">
+<meta property="og:description" content="What’s invisible, what’s connected, and how to see it. A book by Kyle MertensMeyer.">
+<meta property="og:url" content="https://parcel2planet.com/">
+<meta property="og:image" content="https://parcel2planet.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Parcel to Planet">
+<meta name="twitter:description" content="What’s invisible, what’s connected, and how to see it. A book by Kyle MertensMeyer.">
+<meta name="twitter:image" content="https://parcel2planet.com/assets/og-image.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0d">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "Parcel to Planet",
+  "alternativeHeadline": "What’s Invisible, What’s Connected, and How to See It",
+  "url": "https://parcel2planet.com/",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "Kyle MertensMeyer", "url": "https://mertensmeyer.com" }
+}
+</script>
+
+<script>
+  /* Before first paint: mark scripting as available and restore the reader's theme. Dark is the default;
+     a reader who chose light keeps it. */
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      var t = localStorage.getItem('ptp-theme');
+      if (t === 'dark' || t === 'light') { root.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+/* include src/styles.css */
+</style>
+
+<style id="fonts">
+/* Typefaces, embedded so the page asks nothing of any other server.
+   Generated from assets/fonts/ by `npm run sync`. Do not edit by hand. */
+/* The typefaces are embedded below as subsets. They are other people's work:
+     EB Garamond     Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+     Sora            Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+     JetBrains Mono  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+   Each is licensed under the SIL Open Font License, Version 1.1. The license is at https://openfontlicense.org
+   and, for each family, at /assets/fonts/EB-Garamond-OFL.txt, /assets/fonts/Sora-OFL.txt and
+   /assets/fonts/JetBrains-Mono-OFL.txt. */
+/* sync:fonts */
+/* /sync:fonts */
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top ui">
+  <a class="top-read link" href="#read" data-open-reader>Read the sample</a>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+  </button>
+</header>
+
+<main id="main">
+
+<!-- ═══ Title page ═══ -->
+<section class="wrap book" id="book">
+  <div class="book-text">
+    <h1 class="title"><span>Parcel</span> <span class="to">to</span> <span>Planet</span></h1>
+    <div class="title-rule"></div>
+    <p class="subtitle" data-src="title">A way of thinking about the physical and invisible relationships in the built environment.</p>
+    <p class="byline ui">By Kyle MertensMeyer</p>
+    <p class="intro" data-src="title">Every space we inhabit is governed by connections: continuous, mutual, and mostly invisible. A thread pulled at any point moves everything it touches.</p>
+    <p class="intro" data-src="title">Explore the interactive translationship at the bottom of the page to see what’s Invisible, what’s connected, and learn how to recognize it in your own environment.</p>
+  </div>
+
+  <div class="book-drawing">
+    <svg class="hg" viewBox="0 0 700 700" aria-hidden="true">
+      <ellipse class="hg-faint" cx="452" cy="196" rx="176" ry="172" transform="rotate(-12 452 196)"/>
+      <circle class="hg-line" cx="452" cy="196" r="150"/>
+      <path class="hg-line" d="M 411.7 294.7 L 419.0 293.3 L 420.3 297.3 L 413.0 298.7 Z"/>
+      <path class="hg-ghost" d="M -60 580 C 120 440, 460 448, 760 544"/>
+      <path class="hg-parcel" d="M 232 512 L 352 556 L 232 600 L 112 556 Z"/>
+      <path class="hg-line" d="M 232 512 L 352 556 L 232 600 L 112 556 Z"/>
+      <path class="hg-ray" d="M 232 512 L 412.4 295.4"/>
+      <path class="hg-ray" d="M 352 556 L 419.8 296.8" style="animation-delay:-1.5s"/>
+      <path class="hg-ray" d="M 232 600 L 416.2 298.2" style="animation-delay:-3s"/>
+      <path class="hg-ray" d="M 112 556 L 411.9 295.1" style="animation-delay:-4.5s"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ Translationship: the instrument ═══ -->
+<section class="wrap contents" id="contents">
+  <div class="shelf">
+    <div class="cover-hold">
+      <button class="cover" type="button" data-open-reader aria-label="Open the sample">
+        <canvas aria-hidden="true"></canvas>
+        <span class="cover-author">KYLE MERTENSMEYER</span>
+        <span class="cover-block">
+          <span class="cover-title"><span>Parcel</span><span class="to">to</span><span>Planet</span></span>
+          <span class="cover-rule"></span>
+          <span class="cover-sub">What’s Invisible, What’s Connected,<br>and How to See It</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="toc">
+      <h2>Contents</h2>
+      <details class="toc-fold" open>
+      <summary>Contents</summary>
+      <ol>
+        <li data-src="contents"><a href="#read-preface" data-open-reader data-sec="preface">Preface</a></li>
+        <li data-src="contents"><a href="#read-introduction" data-open-reader data-sec="introduction">Introduction: The Reading</a></li>
+        <li data-src="contents"><span class="n">1.</span> <span class="t">Earth Memory</span> <span class="l">Bio-Physical lens.</span></li>
+        <li data-src="contents"><span class="n">2.</span> <span class="t">Dirt Lines</span> <span class="l">Observable Reality + Governance lenses.</span></li>
+        <li data-src="contents"><span class="n">3.</span> <span class="t">Space Sensing</span> <span class="l">Cyber-Physical + Logic/Knowledge lenses.</span></li>
+        <li data-src="contents"><span class="n">4.</span> <span class="t">Code as Code</span> <span class="l">Logic/Knowledge + Governance lenses.</span></li>
+        <li data-src="contents"><span class="n">5.</span> <span class="t">New Ecologies</span> <span class="l">Agentic Intelligence lens.</span></li>
+        <li data-src="contents"><span class="n">6.</span> <span class="t">Inheritance</span> <span class="l">Socio-Economic lens.</span></li>
+        <li data-src="contents"><span class="n">7.</span> <span class="t">The Rules We Wear</span> <span class="l">Governance lens.</span></li>
+        <li data-src="contents"><span class="n">8.</span> <span class="t">Total Translation</span> <span class="l">All lenses active.</span></li>
+        <li data-src="contents"><span class="n">9.</span> <span class="t">Useful Tools</span> <span class="l">The three operations.</span></li>
+        <li data-src="contents"><span class="n">10.</span> <span class="t">From Parcel to Planet</span> <span class="l">The reader transformed.</span></li>
+        <li data-src="contents"><a href="#read-key-terms" data-open-reader data-sec="key-terms">Key Terms</a></li>
+      </ol>
+      </details>
+      <p class="toc-actions">
+        <a class="btn" href="#read" data-open-reader>Read the sample</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Author ═══ -->
+<section class="inst ui" id="translationship" aria-labelledby="inst-title">
+  <div class="inst-frame">
+    <div class="inst-sheet">
+      <svg class="inst-svg" id="inst-section" viewBox="0 -146.67 1200 706.67" preserveAspectRatio="xMidYMax meet" role="group" aria-label="The corner of 32nd Street and Indian School Road, Phoenix, drawn in section, with the Atlas placed on it" aria-describedby="inst-s-desc">
+        <desc id="inst-s-desc">A detailed drawing in gray that cuts through a street corner and looks east. On the left, a two-story building with a coffee bar below, an office above, and a weather station on its roof. On the sidewalk in front of it, a fan palm, a delivery robot, a signal cabinet, and a figure standing at the curb ramp. In the avenue, under a traffic signal with a camera and a small cell on its pole, a driverless car waits to turn and a cyclist crosses. A woman with a parasol waits at a bus stop. On the right, a four-story apartment building cut open: a lobby and parking at the ground, a stair in the middle, rooms with people in them, a leasing banner at the fourth floor, and a crane lowering a wall panel onto the top floor. Below the street, foundations, buried services, a band of hardpan, and the water table. Far overhead, two satellites. On this drawing sit the nodes of the Atlas: a solid dot where a thing has a place here, a ring in the sky where it acts from somewhere else. Each takes the colour of its lens.</desc>
+        <g class="inst-under">
+          <!-- sync:figure -->
+<!-- /sync:figure -->
+        </g>
+        <g class="inst-wash" aria-hidden="true">
+          <path data-l="bio-physical" d="M-4 488.6L68 492L140 491.5L212 492.5L284 488L356 484.5L428 486.5L500 489L572 489.5L644 492.5L716 492L788 487.5L860 485L932 487L1004 489.5L1076 491L1148 493L1204 492L1204 535L1148 536L1076 530.5L1004 528.5L932 531L860 536.5L788 538L716 534.5L644 530L572 529L500 531L428 535L356 538.5L284 536.5L212 531.5L140 530L68 532.5L-4 538Z"/>
+          <path data-l="cyber-physical" d="M301 324.6L462 453.3L548 455Z"/>
+          <path data-l="socio-economic" d="M668 280h122v47h-122zM637 280h27v47h-27z"/>
+          <path data-l="governance" d="M592 453h72v6.4h-72zM874 389h122v57h-122z"/>
+        </g>
+        <g id="inst-s-links"></g>
+        <g id="inst-s-focus"></g>
+        <g id="inst-s-nodes"></g>
+        <g id="inst-s-labels"></g>
+      </svg>
+      <svg class="inst-svg inst-chord" id="inst-chord" viewBox="0 0 1440 848" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Chord diagram of the whole Atlas for Urban Intelligence: 244 nodes on a ring of seven arcs, one for each lens, and the 1,187 links that cross it" hidden>
+        <g id="inst-c-links"></g>
+        <g id="inst-c-focus"></g>
+        <g id="inst-c-arcs"></g>
+        <g id="inst-c-nodes"></g>
+        <g id="inst-c-labels"></g>
+      </svg>
+      <div class="inst-scale" id="inst-scale" aria-hidden="true"><div class="bar"><span></span><span></span></div><div class="nums"><span>0</span><span>5</span><span>10 m</span></div></div>
+    </div>
+
+    <div class="inst-side" data-state="home">
+      <div class="inst-head">
+        <h2 id="inst-title">Translationship</h2>
+        <p class="inst-def" data-src="key-terms">A continuous, bidirectional, constitutive connection between objects where each is transformed by the exchange.</p>
+      </div>
+
+      <div class="inst-body">
+        <div class="inst-pane" id="inst-lensview" hidden>
+          <button class="inst-back" type="button" id="inst-lens-back"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5L3 5l3.5 3.5"/></svg>All lenses</button>
+          <h3 class="inst-ch" id="inst-ch" hidden></h3>
+          <div class="inst-ch-line" id="inst-ch-line" hidden></div>
+          <div class="inst-flow" id="inst-flow"></div>
+          <div class="inst-passage" data-for="bio-physical" data-initial="hidden" hidden>
+            <p class="lens-head"><span class="lens-name"><span class="inst-dot"></span>Bio-Physical</span> <span class="lens-reveals">Geology, hydrology, atmosphere, hazards, resources</span></p>
+            <p data-src="introduction">Beneath your feet, caliche. A calcium carbonate hardpan deposited over millennia, impervious to water, hostile to foundations.</p>
+          </div>
+          <div class="inst-passage" data-for="observable-reality" data-initial="hidden" hidden>
+            <p class="lens-head"><span class="lens-name"><span class="inst-dot"></span>Observable Reality</span> <span class="lens-reveals">Parcels, buildings, infrastructure, supply chains</span></p>
+            <p data-src="introduction">Every structure within a mile was engineered against this substrate. It determines the depth and type of every foundation on the block.</p>
+          </div>
+          <div class="inst-passage" data-for="cyber-physical" data-initial="hidden" hidden>
+            <p class="lens-head"><span class="lens-name"><span class="inst-dot"></span>Cyber-Physical</span> <span class="lens-reveals">Sensors, cameras, robots, autonomous vehicles, IoT</span></p>
+            <p data-src="introduction">A weather station on the building next door transmits temperature, humidity, and wind speed to the National Weather Service every fifteen minutes. … The parcel is read by systems it does not govern.</p>
+          </div>
+          <div class="inst-passage" data-for="logic-knowledge" data-initial="hidden" hidden>
+            <p class="lens-head"><span class="lens-name"><span class="inst-dot"></span>Logic / Knowledge</span> <span class="lens-reveals">Algorithms, data structures, models, computable constraints</span></p>
+            <p data-src="introduction">Those readings become models. The demand model shapes rate structures, which shape Chris’s building costs, which shape his rent.</p>
+          </div>
+          <div class="inst-passage" data-for="agentic-intelligence" data-initial="hidden" hidden>
+            <p class="lens-head"><span class="lens-name"><span class="inst-dot"></span>Agentic Intelligence</span> <span class="lens-reveals">AI agents, generative systems, autonomous decision-makers</span></p>
+            <p data-src="introduction">Two systems read this parcel simultaneously. Neither knows the other exists. The feasibility engine models what should be built next. The delivery robot maps what the sidewalk looks like today. The compound effect is nobody’s design.</p>
+          </div>
+          <div class="inst-passage" data-for="socio-economic" data-initial="hidden" hidden>
+            <p class="lens-head"><span class="lens-name"><span class="inst-dot"></span>Socio-Economic</span> <span class="lens-reveals">Demographics, economies, communities, human experience</span></p>
+            <p data-src="introduction">Chris pays $1,640 a month for a one-bedroom on the third floor of that building. … None of this is visible from the third floor. All of it produced his home.</p>
+          </div>
+          <div class="inst-passage" data-for="governance" data-initial="hidden" hidden>
+            <p class="lens-head"><span class="lens-name"><span class="inst-dot"></span>Governance</span> <span class="lens-reveals">Legal frameworks, codes, standards, planning instruments</span></p>
+            <p data-src="introduction">He does not know his building sits on 2.3 acres zoned R-5 HPD, a compressed instruction set that determined his building’s height, his balcony’s width, the distance between his front door and the street, and the parking spaces below.</p>
+          </div>
+          <div class="inst-from">From the Introduction</div>
+        </div>
+
+        <div class="inst-pane" id="inst-detail" hidden></div>
+      </div>
+    </div>
+
+    <div class="inst-key" role="group" aria-label="Key">
+      <div class="inst-view" role="group" aria-label="View"><button type="button" data-view="section" aria-pressed="true">Section</button><button type="button" data-view="chord" aria-pressed="false">Chord</button><span class="inst-hint" aria-hidden="true">Pinch to zoom</span></div>
+      <div class="inst-key-part">
+        <div class="inst-key-head"><h3>Lenses</h3><button type="button" class="inst-fold" aria-expanded="true" aria-controls="inst-lens-list">Lenses</button><span class="inst-count" id="inst-n-nodes"></span><button type="button" role="switch" id="inst-lenses" aria-checked="true" aria-label="Lens colours"><span></span></button></div>
+        <div class="inst-list" id="inst-lens-list">
+          <button type="button" data-lens="governance" data-name="Governance" aria-pressed="true"><span class="inst-dot"></span><span class="nm">Governance</span> <span class="ct"></span></button>
+          <button type="button" data-lens="socio-economic" data-name="Socio-Economic" aria-pressed="true"><span class="inst-dot"></span><span class="nm">Socio-Economic</span> <span class="ct"></span></button>
+          <button type="button" data-lens="agentic-intelligence" data-name="Agentic Intelligence" aria-pressed="true"><span class="inst-dot"></span><span class="nm">Agentic Intelligence</span> <span class="ct"></span></button>
+          <button type="button" data-lens="logic-knowledge" data-name="Logic / Knowledge" aria-pressed="true"><span class="inst-dot"></span><span class="nm">Logic / Knowledge</span> <span class="ct"></span></button>
+          <button type="button" data-lens="cyber-physical" data-name="Cyber-Physical" aria-pressed="true"><span class="inst-dot"></span><span class="nm">Cyber-Physical</span> <span class="ct"></span></button>
+          <button type="button" data-lens="observable-reality" data-name="Observable Reality" aria-pressed="true"><span class="inst-dot"></span><span class="nm">Observable Reality</span> <span class="ct"></span></button>
+          <button type="button" data-lens="bio-physical" data-name="Bio-Physical" aria-pressed="true"><span class="inst-dot"></span><span class="nm">Bio-Physical</span> <span class="ct"></span></button>
+        </div>
+      </div>
+      <div class="inst-key-part">
+        <div class="inst-key-head"><h3>Links</h3><button type="button" class="inst-fold" aria-expanded="true" aria-controls="inst-link-part">Links</button><span class="inst-count" id="inst-n-links"></span><button type="button" role="switch" id="inst-links" aria-checked="false" aria-label="Links"><span></span></button></div>
+        <div class="inst-link-body" id="inst-link-part">
+        <div class="inst-list inst-types" id="inst-type-list">
+          <button type="button" data-type="E" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Energy</span> <span class="ct"></span></button>
+          <button type="button" data-type="M" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Memory</span> <span class="ct"></span></button>
+          <button type="button" data-type="D" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Data</span> <span class="ct"></span></button>
+          <button type="button" data-type="C" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Constraint</span> <span class="ct"></span></button>
+          <button type="button" data-type="I" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Intent</span> <span class="ct"></span></button>
+          <button type="button" data-type="V" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Validation</span> <span class="ct"></span></button>
+          <button type="button" data-type="R" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Reasoning</span> <span class="ct"></span></button>
+          <button type="button" data-type="J" aria-pressed="true"><span class="inst-swatch"></span><span class="nm">Judgment</span> <span class="ct"></span></button>
+        </div>
+        <div class="inst-ops" role="group" aria-label="Operations">
+          <button type="button" data-op="A" aria-pressed="true">Amplify</button>
+          <button type="button" data-op="S" aria-pressed="true">Suppress</button>
+          <button type="button" data-op="N" aria-pressed="true">Neutralize</button>
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <noscript><div class="inst-noscript">The instrument needs JavaScript. Without it, this is the drawing it works on.</div></noscript>
+</section>
+
+<!-- ═══ Key terms ═══ -->
+<section class="wrap terms" id="terms">
+  <h2>Key terms</h2>
+
+  <div class="def">
+    <h3>Translationship</h3>
+    <p data-src="key-terms">A continuous, bidirectional, constitutive connection between objects where each is transformed by the exchange. <em>Translation</em> is the conducting: something transfers between objects, changing both sides. <em>Relationship</em> is the continuity: the connection is sustained and mutual, not a single event. A translationship is both at once. Neither object is the original. Neither is the derivative.</p>
+  </div>
+
+  <figure class="fig-pill">
+    <svg class="pill" viewBox="16 34 428 152" role="img" aria-label="Figure 1. Two circles, caliche and construction cost, held inside one line that circulates around both">
+      <path class="pl-orbit" d="M 92 44 L 368 44 A 66 66 0 0 1 368 176 L 92 176 A 66 66 0 0 1 92 44"/>
+      <path class="pl-arrow" d="M -5 -4.5 L 4.5 0 L -5 4.5"/>
+      <circle class="pl-node" cx="96" cy="110" r="50"/>
+      <text class="pl-text" x="96" y="115" text-anchor="middle">caliche</text>
+      <circle class="pl-node" cx="364" cy="110" r="50"/>
+      <text class="pl-text" x="364" y="106" text-anchor="middle">construction</text>
+      <text class="pl-text" x="364" y="125" text-anchor="middle">cost</text>
+    </svg>
+    <figcaption>
+      <span class="fig-n">Figure 1</span>
+      <p data-src="introduction">The caliche and the construction cost are in translationship. Change the soil condition and the cost changes. Change the cost threshold and different sites become viable.</p>
+    </figcaption>
+  </figure>
+
+  <div class="def">
+    <h3>Conducting</h3>
+    <p data-src="key-terms">What translationships do. Eight types of content conduct between objects: energy, memory, data, constraint, intent, validation, reasoning, judgment. Each can be amplified, suppressed, or neutralized.</p>
+  </div>
+
+  <div class="ops">
+    <div class="op">
+      <svg viewBox="0 0 200 84" aria-hidden="true">
+        <path opacity="0.45" d="M 44 3 L 156 3 A 39 39 0 0 1 156 81 L 44 81 A 39 39 0 0 1 44 3 Z"/>
+        <path style="stroke-width:2.6" d="M 44 12 L 156 12 A 30 30 0 0 1 156 72 L 44 72 A 30 30 0 0 1 44 12 Z"/>
+        <circle class="node" cx="46" cy="42" r="16"/><circle class="node" cx="154" cy="42" r="16"/>
+      </svg>
+      <h3>Amplify</h3>
+      <p data-src="key-terms">Strengthen a translationship. Increase what conducts through it or extend its reach. An overlay district near transit amplifies allowable density.</p>
+    </div>
+    <div class="op">
+      <svg viewBox="0 0 200 84" aria-hidden="true">
+        <path style="stroke-width:0.9;stroke-dasharray:1 7" d="M 44 12 L 156 12 A 30 30 0 0 1 156 72 L 44 72 A 30 30 0 0 1 44 12 Z"/>
+        <circle class="node" cx="46" cy="42" r="16"/><circle class="node" cx="154" cy="42" r="16"/>
+      </svg>
+      <h3>Suppress</h3>
+      <p data-src="key-terms">Weaken a translationship without eliminating it. A conditional use permit suppresses a prohibition without removing the underlying rule.</p>
+    </div>
+    <div class="op">
+      <svg viewBox="0 0 200 84" aria-hidden="true">
+        <path d="M 118 12 L 44 12 A 30 30 0 0 0 44 72 L 118 72 M 118 6 V 18 M 118 66 V 78"/>
+        <circle class="node" cx="46" cy="42" r="16"/><circle class="node" cx="154" cy="42" r="16" style="stroke-dasharray:3 4"/>
+      </svg>
+      <h3>Neutralize</h3>
+      <p data-src="key-terms">Cancel a translationship’s effect on a specific object. A variance neutralizes a setback on one parcel while the constraint holds everywhere else. Not destruction but suspension.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap more" id="more" aria-label="More key terms">
+  <dl class="glossary">
+    <dt><button type="button" aria-expanded="true" aria-controls="g-ontology">Flat Ontology</button></dt>
+    <dd id="g-ontology" class="is-on" data-src="key-terms">All objects receive equal analytical consideration. A parcel, a satellite, a root bed, and an algorithm enter the frame on equal footing.</dd>
+    <dt><button type="button" aria-expanded="false" aria-controls="g-scale">Flat Scale</button></dt>
+    <dd id="g-scale" data-initial="hidden" data-src="key-terms">No translationship is privileged or dismissed based on spatial extent or temporal duration. A geological translationship conducts over millennia. An algorithmic one in milliseconds. Both operate on the same parcel right now.</dd>
+    <dt><button type="button" aria-expanded="false" aria-controls="g-focal">Focal Length</button></dt>
+    <dd id="g-focal" data-initial="hidden" data-src="key-terms">Different scales bring different translationships into sharpest focus. Everything is present at every scale. What changes is what is sharp and what is blurry.</dd>
+    <dt><button type="button" aria-expanded="false" aria-controls="g-human">Human Precedence</button></dt>
+    <dd id="g-human" data-initial="hidden" data-src="key-terms">While analysis uses flat ontology and flat scale, the work extends beyond analysis into physical realities where humanity takes precedence over machine logic. Humans feel translationship impact. Machines cannot.</dd>
+    <dt><button type="button" aria-expanded="false" aria-controls="g-ecology">Synthetic Ecology</button></dt>
+    <dd id="g-ecology" data-initial="hidden" data-src="key-terms">Multiple non-human intelligences cohabiting physical space, maintaining translationships with each other and with shared ground, producing emergent behaviors no single actor controls. Each actor designed by someone. The compound is nobody’s design.</dd>
+    <dt><button type="button" aria-expanded="false" aria-controls="g-constraint">Computable Constraint</button></dt>
+    <dd id="g-constraint" data-initial="hidden" data-src="key-terms">A regulatory parameter expressible as algorithmic logic. The translation from legal code to computational code is an architectural act with consequences for what can be questioned and what becomes invisible.</dd>
+    <dt><button type="button" aria-expanded="false" aria-controls="g-parcel">Total Parcel</button></dt>
+    <dd id="g-parcel" data-initial="hidden" data-src="key-terms">A parcel simultaneously negotiates translationships internally while connecting outward beyond its boundaries. Every lens is active on it. Every conducting type passes through it. From parcel to planet, the scalar argument begins here.</dd>
+  </dl>
+</section>
+
+<!-- ═══ The book: cover and contents ═══ -->
+<section class="wrap who" id="author">
+  <div class="who-row">
+    <h2>Kyle MertensMeyer</h2>
+    <div class="who-body">
+      <p data-src="author">Kyle MertensMeyer is a technologist and three-time founder. He is co-founder and chief product officer of Algoma.</p>
+      <p class="own" data-src="author">Though I work at the intersection of architecture and the development of tools shaping tomorrow’s cities, my practice has been catalyzed by a core conviction that human judgment must guide synthetic actors.</p>
+      <p class="who-links ui">
+        <a class="link" href="https://kylemertensmeyer.substack.com">Essays</a>
+        <a class="link" href="https://mertensmeyer.com">Practice</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="who-row">
+    <h2>Atlas for Urban Intelligence</h2>
+    <div class="who-body">
+      <p data-src="author">The Atlas for Urban Intelligence is a digital overlay I built to reveal systems shaping the built environment that remain invisible to representation. The book teaches you what to see. The Atlas reveals where to see it.</p>
+      <p class="who-links ui">
+        <a class="btn" href="https://urbanintelligence.app">Open the Atlas</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot ui">
+  <div class="wrap">
+    <span>Parcel to Planet</span>
+    <span>© 2026 Kyle MertensMeyer</span>
+  </div>
+</footer>
+
+<!-- ═══ The sample reader ═══ -->
+<dialog class="reader" id="reader" aria-label="Parcel to Planet, sample">
+  <div class="reader-bar">
+    <span class="name">Parcel to Planet</span>
+    <label class="sr-only" for="reader-jump">Go to</label>
+    <select id="reader-jump">
+      <option value="cover">Cover</option>
+      <option value="contents">Contents</option>
+      <option value="preface">Preface</option>
+      <option value="introduction">Introduction</option>
+      <option value="key-terms">Key Terms</option>
+    </select>
+    <button type="button" id="reader-mode" aria-pressed="false">Scroll instead</button>
+    <button type="button" id="reader-close">Close</button>
+  </div>
+
+  <div class="reader-stage" id="reader-stage">
+    <div class="spread" id="reader-book">
+      <div class="slot slot-l"></div>
+      <div class="slot slot-r"></div>
+    </div>
+  </div>
+
+  <div class="reader-scroll" id="reader-scroll" tabindex="0">
+    <div class="sample-text" id="sample" lang="en">
+<!-- sync:sample -->
+<!-- /sync:sample -->
+    </div>
+  </div>
+
+  <div class="reader-foot">
+    <button type="button" id="reader-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="reader-where" id="reader-where" aria-live="polite">Cover</span>
+    <button type="button" id="reader-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
+<noscript>
+  <p class="wrap ui" style="padding:0 0 32px">The sample opens in a reader that needs JavaScript.</p>
+</noscript>
+
+<!-- sync:atlas -->
+<!-- /sync:atlas -->
+
+<script>
+(function () {
+  /* include src/page.js */
+  /* include src/instrument.js */
+  /* include src/terms.js */
+  /* include src/cover.js */
+  /* include src/reader.js */
+})();
+</script>
+</body>
+</html>

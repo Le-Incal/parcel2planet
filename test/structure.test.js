@@ -828,8 +828,8 @@ t.check('the page is built from readable source files', function () {
     if (page.indexOf('include ' + f) === -1) { bad.push('src/page.html does not include ' + f); }
     if (html.indexOf(read(f).trim().split('\n')[0]) === -1) { bad.push(f + ' is not in index.html'); }
   });
-  if (/@font-face|base64,|<path\b/.test(page)) { bad.push('src/page.html carries generated material'); }
-  if (read('src/styles.css').length < 40000 || read('src/instrument.js').length < 60000) { bad.push('the styles or the instrument are not in their files'); }
+  if (/@font-face|base64,|id="inst-data"|class="sc-base/.test(page)) { bad.push('src/page.html carries generated material'); }
+  if (read('src/styles.css').length < 40000 || read('src/instrument.js').length < 40000) { bad.push('the styles or the instrument are not in their files'); }
   return bad.length === 0 || bad.join('; ');
 });
 

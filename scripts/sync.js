@@ -1,10 +1,24 @@
 #!/usr/bin/env node
-/* Sync index.html with its sources. Zero dependencies.
+/* Build index.html from its sources. Zero dependencies.
 
      npm run sync            write index.html
      node scripts/sync.js --check   exit 1 if index.html is stale
 
-   Four blocks in index.html are generated, everything else is hand written:
+   index.html is built, never edited. Its hand-written source is in src/:
+
+     src/page.html       the markup, with an include line (a comment that
+                         names the file) wherever a file below is set in
+     src/styles.css      the styles
+     src/page.js         the page: spacing, folding on a phone, the theme
+     src/instrument.js   Translationship, the instrument
+     src/terms.js        the key terms, one definition at a time
+     src/cover.js        the cover's field of points
+     src/reader.js       the sample reader
+
+   The five scripts are parts of one function, in that order, and share its
+   scope: page.js defines the helpers the others use.
+
+   Four blocks are generated into the page:
 
      1. The sample reader's text, between  <!-- sync:sample -->  markers,
         from content/contents.md, preface.md, introduction.md, key-terms.md,
@@ -236,6 +250,10 @@ function between(html, open, close, body) {
   return html.slice(0, a + open.length) + '\n' + body + '\n' + html.slice(b);
 }
 
+function assemble() {
+  return read('src/page.html').replace(/^[ \t]*\/\* include (src\/[\w.-]+) \*\/\n/gm, function (m, f) { return read(f); });
+}
+
 function build(html) {
   html = between(html, '<!-- sync:sample -->', '<!-- /sync:sample -->', sample());
   html = between(html, '/* sync:fonts */', '/* /sync:fonts */', fonts());
@@ -244,12 +262,12 @@ function build(html) {
   return html;
 }
 
-module.exports = { build, sample, atlas };
+module.exports = { build, assemble, sample, atlas };
 
 if (require.main === module) {
   const file = path.join(ROOT, 'index.html');
   const before = fs.readFileSync(file, 'utf8');
-  const after = build(before);
+  const after = build(assemble());
   if (process.argv.includes('--check')) {
     if (after !== before) { console.error('index.html is out of sync. Run: npm run sync'); process.exit(1); }
     console.log('index.html is in sync.');

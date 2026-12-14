@@ -3,6 +3,7 @@
 # The sources stay in the repository and are not served from the book's domain.
 exclude:
   - content
+  - src
   - test
   - scripts
   - "assets/fonts/*.woff2"

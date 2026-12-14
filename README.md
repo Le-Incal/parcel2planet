@@ -36,7 +36,7 @@ Take an object in hand and the page lists what it receives and what it conducts,
 
 ## How it is built
 
-- **One file.** `index.html` carries the markup, styles, script, fonts, drawing and data. About 530 KB. No framework, no dependencies, no third-party requests.
+- **One file is served.** `index.html` carries the markup, styles, script, fonts, drawing and data. About 530 KB. No framework, no dependencies, no third-party requests. It is built from readable source in `src/` and never edited by hand.
 - **The page quotes the book.** Every passage of prose is copied word for word from `content/` and names its source. A test checks each one against the text, so the page cannot drift into paraphrase.
 - **The drawing is code.** `scripts/figure.js` draws the corner in about 10,800 line segments. It follows drafting convention: what the section cuts is tone, what stands beyond it is line. Nothing is dashed.
 - **The Atlas is pinned.** `content/atlas.json` is a snapshot of the Atlas at one commit and is never edited by hand. `content/section.json` says where sixty of its objects sit on the corner.
@@ -52,7 +52,7 @@ Node and Python 3. Nothing to install.
 npm run dev            # serve the page on http://localhost:8000
 npm test               # structure, access, word budget, provenance, color
 npm run check:deploy   # domain, links, what the site serves
-npm run sync           # rebuild the generated parts of index.html
+npm run sync           # build index.html from src/ and content/
 ```
 
 To change what the page says, edit the file in `content/`, run `npm run sync`, then `npm test`. The tests list every quotation that no longer matches.
@@ -60,13 +60,20 @@ To change what the page says, edit the file in `content/`, run `npm run sync`, t
 ## Where things are
 
 ```
-index.html             the page
+src/page.html          the markup
+src/styles.css         the styles
+src/page.js            spacing, folding on a phone, the theme
+src/instrument.js      Translationship
+src/terms.js           the key terms
+src/cover.js           the cover's field of points
+src/reader.js          the sample reader
 content/               the book's text as the page quotes it, the pinned Atlas,
                        and where its objects sit on the corner
 scripts/figure.js      the drawing of the corner
 scripts/figure-kit.js  the drawing's vocabulary: people, vehicles, plants, hatching
-scripts/sync.js        writes the text, fonts, drawing and data into index.html
+scripts/sync.js        builds index.html from src/, content/ and the drawing
 test/                  the checks
+index.html             the page, as built
 ```
 
 ## Rights

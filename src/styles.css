@@ -1,0 +1,729 @@
+  /* ══════════════════════════════════════════════════════════
+     Parcel to Planet. The book site.
+
+     Two voices only. The book's own sentences, set in EB Garamond.
+     Plain apparatus (navigation, captions, buttons), set in Sora.
+     JetBrains Mono appears on drawings alone, for measured values.
+
+     Paper and ink come from the book's design control: white pages,
+     a black cover, one bronze line.
+     ══════════════════════════════════════════════════════════ */
+
+  :root {
+    --paper: #ffffff;
+    --ink: #1a1a1a;
+    --text: #4a4a4a;
+    --dim: #746e66;
+    --to: rgba(26, 26, 26, 0.26);
+    --bronze: #8a6e4a;
+    --rule: #d9d5ce;
+    --rule-soft: #ebe8e3;
+
+    /* The instrument takes its colours from the Atlas for Urban Intelligence: the seven layers, L0 to L6,
+       read from the Atlas's own source (content/atlas-layers.json). The --atlas colours are the Atlas's and
+       are used for fills. The --lens colours are the same hues, stepped until they hold as a thin line on the page:
+       these on white, and a second set on black in the dark block below. */
+    --atlas-bio-physical: #8b8682;           /* L0 */
+    --atlas-observable-reality: #9dacb3;     /* L1 */
+    --atlas-cyber-physical: #c1ed93;         /* L2 */
+    --atlas-logic-knowledge: #68d3f0;        /* L3 */
+    --atlas-agentic-intelligence: #bf7be6;   /* L4 */
+    --atlas-socio-economic: #6ecbb1;         /* L5 */
+    --atlas-governance: #d49174;             /* L6 */
+    --lens-bio-physical: #545250;
+    --lens-observable-reality: #7a8c94;
+    --lens-cyber-physical: #708d08;
+    --lens-logic-knowledge: #016e8c;
+    --lens-agentic-intelligence: #a874d8;
+    --lens-socio-economic: #02896b;
+    --lens-governance: #8f4525;
+
+    --serif: 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --sans: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    --gutter: clamp(20px, 6vw, 88px);
+    --col: min(1200px, 100% - 2 * var(--gutter));
+    --gap: 24px;
+    /* the title's size: the title page places itself by it. The third term keeps the whole title page on the first
+       screen of a short window: the rest of the title page is about 400px, and the title is 2.61 of its size tall. */
+    --title: clamp(4.25rem, min(12vw, 18.4vh, calc((100svh - 420px) / 2.9)), 10.5rem);
+    --space: clamp(96px, 13vw, 176px);
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html[data-theme="dark"] {
+    --paper: #0d0d0d;
+    --ink: #e8e4df;
+    --text: #b8b1a8;
+    --dim: #8a8580;
+    --to: rgba(255, 255, 255, 0.25);
+    --bronze: #c9a882;
+    --rule: #2b2927;
+    --rule-soft: #1d1c1b;
+    /* On black the Atlas's colours hold as lines almost as they are. */
+    --lens-bio-physical: #89827c;
+    --lens-observable-reality: #96acb6;
+    --lens-cyber-physical: #c1ed93;
+    --lens-logic-knowledge: #5dd5fd;
+    --lens-agentic-intelligence: #bf7be6;
+    --lens-socio-economic: #45daaf;
+    --lens-governance: #d19071;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 1.3125rem;
+    line-height: 1.5;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  h1, h2, h3, p, figure, dl, dd, ol { margin: 0; }
+  ol { padding: 0; list-style: none; }
+  h1, h2, h3 { font-weight: 400; color: var(--ink); }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  em { font-style: italic; }
+  ::selection { background: var(--bronze); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; border-radius: 1px; }
+
+  .wrap { width: var(--col); margin-inline: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: -9999px; top: 0; z-index: 50; background: var(--ink); color: var(--paper); padding: 12px 18px; font: 400 0.8125rem/1 var(--sans); }
+  .skip:focus { left: 0; }
+
+  /* Apparatus */
+  .ui { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.4; font-variant-numeric: lining-nums; }
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: var(--bronze); }
+  .link:hover { color: var(--ink); text-decoration-thickness: 2px; }
+  .btn {
+    display: inline-block; font: 600 0.8125rem/1 var(--sans); text-decoration: none;
+    padding: 15px 22px; border: 1px solid var(--ink); border-radius: 2px;
+    background: var(--ink); color: var(--paper); cursor: pointer;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .btn:hover { background: transparent; color: var(--ink); }
+  .fig-n { font-family: var(--serif); font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-size: 1.0625rem; color: var(--dim); }
+
+  /* ══ Top ══ */
+  /* The header is navigation, at the right. It stays above the title, which rises beside it at the left. */
+  .top { display: flex; align-items: center; gap: 28px; padding: 22px 0; position: relative; z-index: 2; }
+  .top-read { color: var(--ink); white-space: nowrap; margin-left: auto; }   /* the header is the sample and the theme, at the right */
+  .theme {
+    width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
+    background: none; border: 1px solid var(--rule); border-radius: 50%; color: var(--ink); cursor: pointer;
+  }
+  .theme:hover { border-color: var(--ink); }
+  .theme svg { width: 15px; height: 15px; }
+  html[data-theme="dark"] .i-moon, html[data-theme="light"] .i-sun { display: none; }
+
+  /* ══ Title page ══ */
+  .book {
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: center;
+    min-height: min(84vh, 860px); padding: calc(0.2 * var(--title)) 0 clamp(56px, 9vh, 112px);   /* air above the title: a fifth of its size */
+  }
+  .book-text { grid-column: 1 / span 7; }
+  .book-drawing { grid-column: 7 / span 6; grid-row: 1; justify-self: end; width: 100%; max-width: 640px; pointer-events: none; }
+  .book-text { grid-row: 1; position: relative; z-index: 1; align-self: start; }
+  /* On a wide window the title page is the first screen. It rises under the header (78px deep, and the header
+     stays above it) so that it spans the window from top to bottom, and its text sits in the middle: the space
+     above the title and the space below the introduction match. A fifth of the
+     title's size is the least space at either end, for a window too short to hold it all.
+     Narrower, the title sits under the header with that air above it. */
+  @media (min-width: 1100px) {
+    .book { margin-top: -78px; min-height: 100svh; padding-top: calc(0.2 * var(--title)); padding-bottom: calc(0.2 * var(--title)); }
+    .book-text { align-self: center; transform: translateY(calc(-0.025 * var(--title))); }   /* the title's ascenders stand above its line, the last line's baseline sits inside its own: this evens the two by eye */
+  }
+  .title { font-size: var(--title); line-height: 0.87; letter-spacing: -0.022em; width: max-content; max-width: 100%; }
+  .title span { display: block; }
+  .title span:first-child { margin-bottom: -0.245em; }   /* "to" has no ascender and Parcel no descender: this evens the gap above "to" with the gap below it */
+  .title .to { color: var(--to); }
+  .title-rule { width: 44px; height: 1px; background: var(--bronze); margin: clamp(28px, 4.5vh, 44px) 0 clamp(20px, 3vh, 28px); }
+  .subtitle { font-size: clamp(1.4rem, 2.3vw, 1.95rem); line-height: 1.24; color: var(--ink); }
+  .byline { margin-top: 26px; color: var(--dim); }
+  /* The author's introduction, beneath the title block. The book's voice, at the book's measure. */
+  .intro { max-width: 24em; margin-top: 0.85em; }
+  .byline + .intro { margin-top: clamp(30px, 5vh, 46px); }
+
+  .hg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hg-line { fill: none; stroke: var(--bronze); stroke-width: 1.35; }
+  .hg-faint { fill: none; stroke: var(--bronze); stroke-width: 1; opacity: 0.55; }
+  .hg-ghost { fill: none; stroke: var(--bronze); stroke-width: 0.85; opacity: 0.34; }
+  .hg-ray { fill: none; stroke: var(--bronze); stroke-width: 1.1; opacity: 0.8; stroke-dasharray: 4 6; animation: hg-flow 6s linear infinite; }
+  .hg-parcel { fill: var(--bronze); opacity: 0.1; }
+  html[data-theme="dark"] .hg-line { stroke-width: 0.9; opacity: 0.85; }
+  html[data-theme="dark"] .hg-faint { stroke-width: 0.6; opacity: 0.26; }
+  html[data-theme="dark"] .hg-ghost { stroke: var(--dim); stroke-width: 0.6; opacity: 0.24; }
+  html[data-theme="dark"] .hg-ray { stroke-width: 0.7; opacity: 0.5; }
+  html[data-theme="dark"] .hg-parcel { opacity: 0.06; }
+  @keyframes hg-flow { to { stroke-dashoffset: -60; } }
+
+  /* ══ Translationship: the instrument ══
+     One exhibit on the one page. The section through the Phoenix corner and the chord of the whole
+     Atlas are two views of it. The drawing is a gray underlay; the Atlas's nodes sit on it in the
+     colours of their lenses; links are the Atlas's own. It follows the page's theme: paper and ink
+     are the page's, and everything that is the instrument's own has a light value here and a dark
+     value in the block below. Sizes inside the frame are multiplied by --k, which the script sets
+     from the frame's width, so the panels keep their place against the drawing. */
+  .inst {
+    --under: #9c9c9c; --under-cut: #d2d2d2; --under-solid: #b4b4b4; --under-far: #c6c6c6; --under-ground: #8c8c8c;
+    --link: #6a6a6a; --ghost: #8f8f8f; --ghost-fill: #d4d4d4; --mute: #c9c9c9; --mute-line: #8a8a8a; --off: #b9b4ad; --knob: #8c867e;
+    --panel: rgba(255, 255, 255, 0.74); --panel-clear: rgba(255, 255, 255, 0);
+    --wash: 0.5; --wash-bio: 0.3; --wash-cyber: 0.45; --solo-mix: 55%; --rest: 1;
+    /* What a link conducts. The Atlas's eight hues (content/atlas-layers.json), stepped until a thin line holds on white. */
+    --type-e: #b18e05; --type-m: #9c52a8; --type-d: #0d7fa9; --type-c: #cd3134;
+    --type-i: #bb4d28; --type-v: #2a8a37; --type-r: #5c69cb; --type-j: #b74772;
+    --k: 1;
+    /* it follows the title page directly, so it sits closer than a full section break */
+    margin-top: clamp(16px, 3vw, 48px); background: var(--paper); color: var(--ink);
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+  /* On black the Atlas's colours are at home: it is a dark instrument. Link types wear its own values, unstepped. */
+  html[data-theme="dark"] .inst {
+    --under: #626262; --under-cut: #2c2c2c; --under-solid: #3a3a3a; --under-far: #383838; --under-ground: #787878;
+    --link: #a6a6a6; --ghost: #7c7c7c; --ghost-fill: #2e2e2e; --mute: #585858; --mute-line: #909090; --off: #5c5852; --knob: #8a8580;
+    --panel: rgba(13, 13, 13, 0.72); --panel-clear: rgba(13, 13, 13, 0);
+    --wash: 0.22; --wash-bio: 0.2; --wash-cyber: 0.2; --solo-mix: 30%; --rest: 0.5;
+    --type-e: #ffd54f; --type-m: #ce93d8; --type-d: #4fc3f7; --type-c: #ef5350;
+    --type-i: #ff8a65; --type-v: #81c784; --type-r: #7986cb; --type-j: #f48fb1;
+  }
+  .inst [hidden] { display: none !important; }
+  :where(.inst) button { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .inst :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .inst-frame {
+    position: relative; margin-inline: auto;
+    width: min(100%, calc(max(100vh, 640px) * 1.698)); aspect-ratio: 1440 / 848;
+    font-size: calc(var(--k) * 12.5px); line-height: 1.4;
+  }
+  .inst-sheet { position: absolute; inset: 0; overflow: hidden; transition-property: none; }   /* its size is read the moment the view changes */
+  .inst-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .inst-svg.is-panning { cursor: grabbing; }
+
+  /* One rule per lens: its nodes, its row in the key, its passage, and its objects in the drawing. */
+  .inst [data-lens="bio-physical"], .inst [data-l="bio-physical"], .inst [data-for="bio-physical"] { --lens: var(--lens-bio-physical); --atlas: var(--atlas-bio-physical); }
+  .inst [data-lens="observable-reality"], .inst [data-l="observable-reality"], .inst [data-for="observable-reality"] { --lens: var(--lens-observable-reality); --atlas: var(--atlas-observable-reality); }
+  .inst [data-lens="cyber-physical"], .inst [data-l="cyber-physical"], .inst [data-for="cyber-physical"] { --lens: var(--lens-cyber-physical); --atlas: var(--atlas-cyber-physical); }
+  .inst [data-lens="logic-knowledge"], .inst [data-l="logic-knowledge"], .inst [data-for="logic-knowledge"] { --lens: var(--lens-logic-knowledge); --atlas: var(--atlas-logic-knowledge); }
+  .inst [data-lens="agentic-intelligence"], .inst [data-l="agentic-intelligence"], .inst [data-for="agentic-intelligence"] { --lens: var(--lens-agentic-intelligence); --atlas: var(--atlas-agentic-intelligence); }
+  .inst [data-lens="socio-economic"], .inst [data-l="socio-economic"], .inst [data-for="socio-economic"] { --lens: var(--lens-socio-economic); --atlas: var(--atlas-socio-economic); }
+  .inst [data-lens="governance"], .inst [data-l="governance"], .inst [data-for="governance"] { --lens: var(--lens-governance); --atlas: var(--atlas-governance); }
+  /* And one per conducting type. */
+  .inst [data-type="E"], .inst [data-t="E"] { --tc: var(--type-e); }
+  .inst [data-type="M"], .inst [data-t="M"] { --tc: var(--type-m); }
+  .inst [data-type="D"], .inst [data-t="D"] { --tc: var(--type-d); }
+  .inst [data-type="C"], .inst [data-t="C"] { --tc: var(--type-c); }
+  .inst [data-type="I"], .inst [data-t="I"] { --tc: var(--type-i); }
+  .inst [data-type="V"], .inst [data-t="V"] { --tc: var(--type-v); }
+  .inst [data-type="R"], .inst [data-t="R"] { --tc: var(--type-r); }
+  .inst [data-type="J"], .inst [data-t="J"] { --tc: var(--type-j); }
+
+  /* The underlay is drawn by scripts/figure.js. Here it steps back: gray line, pale poché, no hatching.
+     Nothing is dashed. What the section cuts is tone, what stands beyond it is line. */
+  .inst-under .sc-base path { fill: none; stroke: var(--under); stroke-width: 0.8; stroke-linejoin: round; stroke-linecap: round; }
+  .inst-under .sc-base .c { fill: var(--under-cut); stroke: var(--under-cut); stroke-width: 0.5; }
+  .inst-under .sc-base .k { fill: var(--under-solid); stroke: none; }
+  .inst-under .sc-base .b, .inst-under .sc-base .e, .inst-under .sc-base .s { fill: var(--paper); }
+  .inst-under .sc-base .d, .inst-under .sc-base .e { stroke-width: 0.5; }
+  .inst-under .sc-base .s { stroke: none; }
+  .inst-under .sc-base .h { stroke: var(--under-ground); stroke-width: 1.3; }
+  .inst-under .sc-base .v { stroke: var(--paper); }
+  .inst-under .sc-base .t { display: none; }
+  .inst-under .sc-base .f { stroke: var(--under-far); stroke-width: 0.5; }
+  .inst-under .sc-o path { transition: stroke 0.4s var(--ease), fill 0.4s var(--ease); }
+  /* When a lens is on alone, or as one of a pair, the objects in the drawing that belong to it take its colour. */
+  .inst-svg[data-solo] .sc-o.is-on path { stroke: var(--lens); }
+  .inst-svg[data-solo] .sc-o.is-on .k { fill: var(--lens); }
+  .inst-svg[data-solo] .sc-o.is-on .c { fill: color-mix(in srgb, var(--atlas) var(--solo-mix), var(--paper)); }
+  .inst-svg[data-solo] .sc-o.is-on .v { stroke: var(--paper); }
+
+  /* A wash marks the zone a node speaks for, in the Atlas colour. On white it is laid over the line as a marker is.
+     On black a marker would vanish, so it glows instead. */
+  .inst-wash path { fill: var(--atlas); fill-opacity: 0; stroke: none; mix-blend-mode: multiply; pointer-events: none; transition: fill-opacity 0.4s var(--ease); }
+  html[data-theme="dark"] .inst-wash path { mix-blend-mode: normal; }
+  .inst-wash path.is-on { fill-opacity: var(--wash); }
+  .inst-wash path.is-on[data-l="bio-physical"] { fill-opacity: var(--wash-bio); }
+  .inst-wash path.is-on[data-l="cyber-physical"] { fill-opacity: var(--wash-cyber); }
+  .inst-svg.is-armed .inst-wash path.is-on[data-l] { fill-opacity: 0; }
+
+  /* Links. Gray while the lenses carry the colour; the colour of what they conduct when the lenses stand down,
+     and always for the links of the node in hand. Direction is drawn, never arrowed: see wedge() in the script. */
+  .inst-link { fill: none; stroke: var(--link); stroke-width: 0.85px; stroke-opacity: 0.3; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .inst-chord .inst-link { stroke-opacity: 0.24; }
+  .inst-svg.by-type .inst-link { stroke: var(--tc); stroke-width: 0.95px; stroke-opacity: 0.6; }
+  .inst-svg.has-focus .inst-link { stroke: var(--link); stroke-width: 0.85px; stroke-opacity: 0.07; }
+  .inst-chord.has-focus .inst-link { stroke-opacity: 0.05; }
+  .inst-link.off, .inst-node.off, .inst-arc.off, .inst-arc-name.off { display: none; }
+  .inst-wedge { fill: var(--tc); fill-opacity: 0.9; stroke: none; pointer-events: none; }
+  .inst-wedge.soft { fill: var(--link); fill-opacity: 0.42; }
+  .inst-svg.by-type .inst-wedge.soft { fill: var(--tc); fill-opacity: 0.6; }
+  .inst-wedge.hover { fill-opacity: 0.8; }
+
+  /* Nodes. A solid dot has a place in the drawing. A ring acts from somewhere else. A dot of one lens ringed
+     by another is filed under the first and meets the second: a parcel is governance where it meets the dirt. */
+  .inst-node { cursor: pointer; outline: none; transition: opacity 0.35s var(--ease); }
+  .inst-node .halo { fill: var(--paper); stroke: none; }
+  .inst-node .dot { fill: var(--atlas); stroke: var(--lens); stroke-width: calc(1.1px * var(--fine, 1)); vector-effect: non-scaling-stroke; }
+  .inst-node .hit { fill: transparent; stroke: none; }
+  .inst-node .sel { fill: none; stroke: var(--ink); stroke-width: 1.1px; vector-effect: non-scaling-stroke; display: none; }
+  .inst-node.is-sel .sel { display: block; }
+  .inst-node[data-k="n"] .dot { fill: var(--paper); stroke-width: calc(2px * var(--fine, 1)); }
+  .inst-node[data-k="s"] .dot { stroke: var(--ring); stroke-width: calc(2.4px * var(--fine, 1)); }
+  .inst-node.here .dot { fill: var(--lens); stroke: var(--paper); stroke-width: 1px; }
+  .inst-chord .inst-node .dot { stroke-width: 0.6px; fill-opacity: var(--rest); }
+  .inst-chord .inst-node.here .dot, .inst-chord .inst-node.is-sel .dot { fill-opacity: 1; }
+  .inst-svg.no-lens .inst-node .dot { fill: var(--mute); stroke: var(--mute-line); }
+  .inst-svg.no-lens .inst-node[data-k="n"] .dot { fill: var(--paper); }
+  .inst-svg.no-lens .inst-node.here .dot { fill: var(--mute-line); stroke: var(--paper); }
+  .inst-svg .inst-node.ghost .dot { fill: var(--ghost-fill); fill-opacity: 1; stroke: var(--ghost); stroke-width: 0.8px; }
+  .inst-svg .inst-node.ghost[data-k="n"] .dot { fill: var(--paper); stroke-width: calc(1.3px * var(--fine, 1)); }
+  .inst-node.dim { opacity: 0.22; }
+  .inst-node:focus-visible .hit { stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+  .inst-svg.is-armed .inst-node, .inst-svg.is-armed .inst-label { opacity: 0; }
+  .inst-svg.is-armed .inst-node.in { opacity: 1; }
+
+  /* Names are set by the script, in ink, in the one face kept for drawings. */
+  .inst-label { font-family: var(--mono); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; pointer-events: none; transition: opacity 0.35s var(--ease); }
+  .inst-arc { fill: none; stroke: var(--atlas); stroke-opacity: 0.5; stroke-width: 14; pointer-events: none; }
+  .inst-arc.edge { stroke: var(--lens); stroke-opacity: 1; stroke-width: 1.6; }
+  .inst-svg.no-lens .inst-arc { stroke: var(--mute); }
+  .inst-svg.no-lens .inst-arc.edge { stroke: var(--mute-line); }
+  .inst-arc-name { font-family: var(--sans); fill: var(--ink); pointer-events: none; }
+  .inst-arc-name .ct { fill: var(--dim); }
+
+  /* ── panels ── */
+  /* The panel and the key let the drawing show through, softened so their text stays readable. */
+  .inst-side, .inst-key, .inst-view { background: var(--panel); border: 1px solid var(--rule); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .inst-side {
+    position: absolute; left: calc(var(--k) * 16px); top: calc(var(--k) * 16px); width: calc(var(--k) * 300px);
+    max-height: 54.5%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    padding: calc(var(--k) * 18px) calc(var(--k) * 18px) calc(var(--k) * 14px);
+    display: flex; flex-direction: column; gap: calc(var(--k) * 10px);
+  }
+  .inst-head, .inst-body, .inst-pane { display: flex; flex-direction: column; gap: calc(var(--k) * 10px); }
+  .inst-head h2 { font-family: var(--serif); font-size: calc(var(--k) * 32px); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
+  .inst-def { font-family: var(--serif); font-size: calc(var(--k) * 15.5px); line-height: 1.3; color: var(--ink); }
+  .inst-side[data-state="lens"] .inst-head, .inst-side[data-state="node"] .inst-head, .inst-side[data-state="home"] .inst-body { display: none; }
+  /* when the panel holds more than it shows, its foot fades */
+  .inst-side.has-more::after { content: ""; flex: 0 0 auto; position: sticky; bottom: calc(var(--k) * -14px); height: calc(var(--k) * 34px); margin-top: calc(var(--k) * -44px); background: linear-gradient(var(--panel-clear), var(--paper) 80%); pointer-events: none; }
+  .inst-small { font-size: calc(var(--k) * 11.5px); line-height: 1.5; color: var(--dim); }
+  .inst-dot { flex: 0 0 auto; display: inline-block; box-sizing: border-box; width: calc(var(--k) * 9px); height: calc(var(--k) * 9px); border-radius: 50%; background: var(--atlas); border: 1px solid var(--lens); }
+  .inst-dot.meets { border: 2px solid var(--ring); width: calc(var(--k) * 11px); height: calc(var(--k) * 11px); }
+  .inst-back { align-self: flex-start; display: flex; align-items: center; gap: calc(var(--k) * 5px); font-size: calc(var(--k) * 11.5px); }
+  .inst-back:hover { text-decoration: underline; text-underline-offset: 0.24em; }
+  .inst-back svg, .inst-group svg.chev { width: calc(var(--k) * 10px); height: calc(var(--k) * 10px); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .inst-ch { flex: 1 1 auto; display: flex; align-items: baseline; gap: calc(var(--k) * 8px); font-family: var(--serif); font-weight: 500; font-size: calc(var(--k) * 22px); line-height: 1.1; color: var(--ink); }
+  .inst-ch .n { font-family: var(--sans); font-weight: 400; font-size: calc(var(--k) * 10.5px); color: var(--dim); }
+  .inst-ch-line { margin-top: calc(var(--k) * -6px); font-size: calc(var(--k) * 11px); color: var(--dim); }
+  .inst-passage { display: flex; flex-direction: column; gap: calc(var(--k) * 6px); }
+  .inst-passage .lens-head { display: flex; flex-direction: column; gap: calc(var(--k) * 2px); }
+  .inst-passage .lens-name { display: flex; align-items: center; gap: calc(var(--k) * 7px); font-size: calc(var(--k) * 12.5px); font-weight: 600; color: var(--ink); }
+  .inst-passage .lens-reveals { font-size: calc(var(--k) * 11px); line-height: 1.45; color: var(--dim); }
+  .inst-passage p[data-src] { font-family: var(--serif); font-size: calc(var(--k) * 16px); line-height: 1.34; color: var(--ink); }
+  .inst-from { font-size: calc(var(--k) * 10.5px); color: var(--dim); }
+  .inst-flow { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--k) * 4px) calc(var(--k) * 14px); font-size: calc(var(--k) * 11.5px); }
+  .inst-flow span { display: flex; align-items: center; gap: calc(var(--k) * 6px); }
+  .inst-glyph { flex: 0 0 auto; width: calc(var(--k) * 26px); height: calc(var(--k) * 8px); }
+  .inst-glyph circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+  .inst-glyph path { fill: var(--ink); }
+
+  .inst .inst-name:focus-visible { outline: none; }
+  .inst-name { font-family: var(--serif); font-size: calc(var(--k) * 30px); line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); outline: none; }
+  .inst-lensline { display: flex; align-items: center; gap: calc(var(--k) * 7px); font-size: calc(var(--k) * 12px); }
+  .inst-about { font-family: var(--serif); font-size: calc(var(--k) * 15.5px); line-height: 1.36; color: var(--ink); }
+  .inst-hr { height: 1px; background: var(--rule); flex: 0 0 auto; }
+  .inst-counts { font-size: calc(var(--k) * 12px); line-height: 1.4; }
+  .inst-roles { display: flex; flex-direction: column; }
+  .inst-role { display: flex; align-items: center; gap: calc(var(--k) * 8px); min-height: calc(var(--k) * 22px); font-weight: 600; }
+  .inst-role .nm, .inst-group .nm, .inst-row .nm { flex: 1 1 auto; }
+  .inst-role .ct, .inst-group .ct { font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .inst-group { display: flex; align-items: center; gap: calc(var(--k) * 7px); width: 100%; min-height: calc(var(--k) * 21px); padding-left: calc(var(--k) * 10px); font-size: calc(var(--k) * 12px); }
+  .inst-group svg.chev { color: var(--dim); transition: transform 0.2s var(--ease); }
+  .inst-group[aria-expanded="true"] svg.chev { transform: rotate(90deg); }
+  .inst-row { display: flex; align-items: center; gap: calc(var(--k) * 7px); width: 100%; min-height: calc(var(--k) * 17px); padding-left: calc(var(--k) * 27px); font-size: calc(var(--k) * 11.5px); }
+  .inst-row .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .inst-row .ty { color: var(--dim); font-size: calc(var(--k) * 10.5px); }
+  .inst-row .x { color: var(--dim); }
+  .inst-far { padding-left: calc(var(--k) * 10px); color: var(--dim); }
+  .inst-row:hover .nm, .inst-row:focus-visible .nm { text-decoration: underline; text-underline-offset: 0.22em; }
+  .inst-swatch { flex: 0 0 calc(var(--k) * 10px); height: 2px; background: var(--link); }
+  .inst-row .inst-swatch { background: var(--tc); }
+
+  /* ── the key ── */
+  .inst-key {
+    /* slim and set small, with a floor so it stays readable on a small laptop */
+    position: absolute; right: calc(var(--k) * 16px); top: calc(var(--k) * 16px); width: max(176px, calc(var(--k) * 190px));
+    padding: calc(var(--k) * 12px); display: flex; flex-direction: column; gap: calc(var(--k) * 10px);
+    font-size: max(10px, calc(var(--k) * 11px));
+  }
+  .inst-key-part { display: flex; flex-direction: column; }
+  .inst-key-head { display: flex; align-items: center; height: calc(var(--k) * 18px); }
+  .inst-fold { display: none; }   /* only a phone folds the key */
+  .inst-key-head h3 { flex: 1 1 auto; font-family: var(--sans); font-size: max(10.5px, calc(var(--k) * 11.5px)); font-weight: 600; line-height: 1; color: var(--ink); }
+  .inst-count { margin-right: calc(var(--k) * 8px); font-size: max(9.5px, calc(var(--k) * 10px)); color: var(--dim); font-variant-numeric: tabular-nums; }
+  .inst [role="switch"] { position: relative; flex: 0 0 auto; box-sizing: border-box; width: calc(var(--k) * 26px); height: calc(var(--k) * 14px); border: 1px solid var(--knob); border-radius: calc(var(--k) * 7px); background: var(--paper); }
+  .inst [role="switch"] span { position: absolute; top: calc(var(--k) * 2px); left: calc(var(--k) * 2px); width: calc(var(--k) * 8px); height: calc(var(--k) * 8px); border-radius: 50%; background: var(--knob); transition: transform 0.2s var(--ease); }
+  .inst [role="switch"][aria-checked="true"] { background: var(--ink); border-color: var(--ink); }
+  .inst [role="switch"][aria-checked="true"] span { background: var(--paper); transform: translateX(calc(var(--k) * 12px)); }
+  .inst-list { display: flex; flex-direction: column; }
+  .inst-list button { display: flex; align-items: center; gap: calc(var(--k) * 6px); width: 100%; height: calc(var(--k) * 16px); white-space: nowrap; }
+  .inst-key .inst-dot { width: calc(var(--k) * 8px); height: calc(var(--k) * 8px); }
+  .inst-list .nm { flex: 1 1 auto; }
+  .inst-list .ct { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .inst-list button:hover .nm { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
+  .inst-list button[aria-pressed="false"] { color: var(--dim); }
+  .inst-list button[aria-pressed="false"] .inst-dot { background: var(--paper); border-color: var(--off); }
+  .inst-list button[aria-pressed="false"] .inst-swatch { background: var(--off); }
+  .inst.no-lens .inst-list .inst-dot { background: var(--mute); border-color: var(--mute-line); }
+  .inst-types button { height: calc(var(--k) * 15px); font-size: max(9.5px, calc(var(--k) * 10.5px)); }
+  .inst-key .inst-swatch { flex-basis: calc(var(--k) * 9px); }
+  .inst.by-type .inst-types button[aria-pressed="true"] .inst-swatch { background: var(--tc); height: 3px; }
+  .inst-ops { display: flex; gap: calc(var(--k) * 9px); margin-top: calc(var(--k) * 5px); }
+  .inst-ops button { font-size: max(9.5px, calc(var(--k) * 10.5px)); line-height: calc(var(--k) * 18px); }
+  .inst-ops button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+  .inst-ops button[aria-pressed="false"] { color: var(--dim); }
+  .inst.links-off .inst-types, .inst.links-off .inst-ops { opacity: 0.6; }
+
+  /* ── along the bottom of the sheet ── */
+  .inst-scale { position: absolute; left: calc(var(--k) * 24px); bottom: calc(var(--k) * 24px); width: 216px; display: flex; flex-direction: column; gap: 3px; font-size: calc(var(--k) * 10.5px); line-height: 1; color: var(--dim); pointer-events: none; }
+  .inst-scale .bar { display: flex; height: 5px; border: 1px solid var(--dim); border-top: 0; }
+  .inst-scale .bar span { flex: 1 1 0; }
+  .inst-scale .bar span:first-child { border-right: 1px solid var(--dim); }
+  .inst-scale .nums { display: flex; justify-content: space-between; }
+  /* the switch between the two views, at the top of the key */
+  .inst-view { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; background: none; }
+  .inst-view button { height: calc(var(--k) * 22px); font-size: max(10px, calc(var(--k) * 11px)); line-height: 1; text-align: center; }
+  .inst-view button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .inst-view button[aria-pressed="false"]:hover { background: var(--rule-soft); }
+  .inst-hint { display: none; }
+  .inst-noscript { padding: 14px var(--gutter); color: var(--dim); }
+
+  /* Narrower than a laptop: the sheet keeps its height and pans, and the panels follow it in the flow. */
+  @media (max-width: 1179px) {
+    /* tall enough to show the whole sheet where the window is wide enough for it; otherwise the sheet pans */
+    .inst-frame { --sheet: max(min(72vh, 580px), min(58.9vw, 86vh)); width: 100%; aspect-ratio: auto; display: flex; flex-direction: column; font-size: 13.5px; }
+    .inst-side { display: contents; }
+    .inst-side.has-more::after { content: none; }
+    .inst-side[data-state] .inst-head { display: flex; }
+    .inst-head { order: 0; padding: 28px var(--gutter) 16px; gap: 10px; }
+    .inst-head h2 { font-size: 2.25rem; }
+    .inst-def { font-size: 1.1875rem; max-width: 30em; }
+    .inst-sheet { order: 1; position: relative; inset: auto; flex: 0 0 auto; height: var(--sheet); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    /* The switch between the views is two small tabs that stand on the sheet's top line. */
+    .inst-view { order: 0; position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 22px; margin-bottom: -1px; padding: 0 var(--gutter); border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .inst-view button { position: relative; height: 36px; padding: 0 1px; font-size: 14px; color: var(--dim); text-align: left; border-bottom: 2px solid transparent; }
+    .inst-view button::before { content: ""; position: absolute; inset: -6px -10px -2px; }      /* a thumb's worth of target */
+    .inst-view button[aria-pressed="true"] { background: none; color: var(--ink); border-bottom-color: var(--ink); }
+    .inst-view button[aria-pressed="false"]:hover { background: none; color: var(--ink); }
+    .inst-body { order: 3; padding: 20px var(--gutter) 10px; gap: 12px; }
+    .inst-pane { gap: 12px; }
+    .inst-small { font-size: 13px; }
+    .inst-dot { width: 10px; height: 10px; }
+    .inst-dot.meets { width: 13px; height: 13px; }
+    .inst-back { min-height: 44px; font-size: 14px; gap: 8px; }
+    .inst-back svg, .inst-group svg.chev { width: 12px; height: 12px; }
+    .inst-ch { font-size: 1.6rem; }
+    .inst-ch .n, .inst-ch-line, .inst-from { font-size: 12px; }
+    .inst-ch-line { margin-top: -4px; }
+    .inst-passage .lens-name { font-size: 14px; gap: 8px; }
+    .inst-passage .lens-reveals { font-size: 12.5px; }
+    .inst-passage p[data-src] { font-size: 1.1875rem; line-height: 1.4; max-width: 30em; }
+    .inst-flow { font-size: 13px; gap: 6px 18px; }
+    .inst-glyph { width: 30px; height: 9px; }
+    .inst-name { font-size: 2rem; }
+    .inst-lensline, .inst-counts { font-size: 13.5px; }
+    .inst-about { font-size: 1.1875rem; max-width: 30em; }
+    .inst-role { min-height: 40px; font-size: 14px; }
+    .inst-group { min-height: 44px; font-size: 14px; padding-left: 0; gap: 10px; }
+    .inst-row { min-height: 40px; font-size: 14px; padding-left: 22px; gap: 10px; }
+    .inst-row .ty { font-size: 12px; }
+    .inst-far { padding-left: 0; }
+    .inst-swatch { flex-basis: 14px; }
+    /* the key dissolves into the flow: its switch stays under the sheet, its two parts follow the panel */
+    .inst-key { display: contents; }
+    .inst-key-part { order: 5; padding: 8px var(--gutter) 0; }
+    .inst-key-part:last-child { padding-bottom: 30px; }
+    .inst-key .inst-dot { width: 10px; height: 10px; }
+    .inst-key .inst-swatch { flex-basis: 14px; }
+    .inst-key-head { height: 48px; }
+    .inst-key-head h3 { font-size: 15px; }
+    .inst-count { font-size: 13px; margin-right: 14px; }
+    .inst [role="switch"] { width: 44px; height: 24px; border-radius: 12px; }
+    .inst [role="switch"] span { top: 3px; left: 3px; width: 16px; height: 16px; }
+    .inst [role="switch"][aria-checked="true"] span { transform: translateX(20px); }
+    .inst-list button { height: 44px; gap: 10px; border-bottom: 1px solid var(--rule-soft); font-size: 14px; }
+    .inst-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    .inst-types button { height: 44px; font-size: 14px; gap: 10px; }
+    .inst-ops { gap: 8px; margin-top: 14px; }
+    .inst-ops button { flex: 1 1 0; height: 44px; border: 1px solid var(--rule); font-size: 13.5px; line-height: 1; text-align: center; }
+    .inst-scale { left: var(--gutter); bottom: 12px; font-size: 10.5px; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+  /* ══ Key terms ══ */
+  .terms { padding-top: var(--space); }
+  .terms > h2, .toc h2, .who h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.008em; }
+  .def { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: clamp(36px, 5vw, 64px); align-items: start; }
+  .def h3 { grid-column: 1 / span 4; font-size: 1.75rem; line-height: 1.2; }
+  .def > p { grid-column: 5 / span 7; max-width: 30em; }
+
+  .fig-pill { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: center; margin-top: clamp(40px, 5vw, 64px); padding: clamp(28px, 4vw, 48px) 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
+  .pill { grid-column: 1 / span 6; width: 100%; max-width: 500px; height: auto; display: block; }
+  .fig-pill figcaption { grid-column: 8 / span 5; }
+  .fig-pill figcaption p { margin-top: 8px; max-width: 22em; }
+  .pl-orbit { fill: none; stroke: var(--bronze); stroke-width: 1.2; stroke-dasharray: 4 6; animation: pl-orbit 14s linear infinite; }
+  html[data-theme="dark"] .pl-orbit { stroke-width: 0.9; opacity: 0.75; }
+  /* The loop is about 967 units round. Moving the dashes 970 in the time the arrow
+     takes to go round once carries the arrow with the line. */
+  @keyframes pl-orbit { to { stroke-dashoffset: -970; } }
+  .pl-arrow { fill: none; stroke: var(--bronze); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  @supports (offset-path: path("M 0 0 L 1 1")) {
+    .pl-arrow {
+      opacity: 1;
+      offset-path: path("M 92 44 L 368 44 A 66 66 0 0 1 368 176 L 92 176 A 66 66 0 0 1 92 44");
+      offset-rotate: auto;
+      animation: pl-travel 14s linear infinite;
+    }
+  }
+  @keyframes pl-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  .pl-node { fill: var(--paper); stroke: var(--bronze); stroke-width: 1.3; }
+  .pl-text { font: italic 400 17px var(--serif); fill: var(--ink); }
+
+  .ops { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 4vw, 56px); margin-top: clamp(36px, 5vw, 56px); }
+  .op svg { display: block; width: 100%; max-width: 190px; height: auto; margin-left: -4px; }
+  .op svg path, .op svg circle { fill: none; stroke: var(--bronze); stroke-width: 1.2; stroke-linecap: round; }
+  .op svg .node { fill: var(--paper); }
+  .op h3 { font-size: 1.75rem; line-height: 1.2; margin-top: 18px; }
+  .op p { margin-top: 8px; font-size: 1.1875rem; line-height: 1.45; max-width: 19em; }
+
+  /* The remaining terms: a list on the left, one definition at a time on the right. */
+  .more { padding-top: clamp(48px, 6vw, 80px); }
+  .glossary { border-top: 1px solid var(--rule); padding-top: clamp(28px, 4vw, 44px); }
+  .glossary dt button {
+    display: block; width: 100%; padding: 0.16em 0; border: 0; background: none; cursor: pointer; text-align: left;
+    font-size: 1.75rem; line-height: 1.3; color: var(--dim); transition: color 0.2s var(--ease);
+  }
+  .glossary dt button:hover, .glossary dt button[aria-expanded="true"] { color: var(--ink); }
+  .glossary dt button[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--bronze); }
+  .glossary dd { max-width: 27em; }
+  .glossary dt + dd { margin: 4px 0 18px; }
+  .js .glossary dd:not(.is-on) { display: none; }
+  @media (min-width: 761px) {
+    .js .glossary { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: start; }
+    .js .glossary dt { grid-column: 1 / span 5; }
+    .js .glossary dd { grid-column: 6 / span 7; grid-row: 1 / span 7; margin: 0; padding-top: 0.42em; font-size: 1.4375rem; line-height: 1.45; color: var(--ink); }
+  }
+  .glossary dd.is-on { animation: rise 0.4s var(--ease); }
+
+  /* ══ The book: cover and contents ══
+     The cover is the one black object on the page. It opens the sample. */
+  /* The space below the book matches the space above it. That depends on the room the title page leaves at its foot,
+     so evenBook() measures it and sets --book-below; the fallback is close without a script. */
+  .contents { padding-top: calc(var(--space) * 0.4); padding-bottom: var(--book-below, calc(var(--space) * 0.4)); }   /* the book now comes before the instrument: it needs the same air below as above */
+  .shelf { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: center; }
+  .cover-hold { grid-column: 1 / span 5; perspective: 2400px; container-type: inline-size; max-width: 400px; width: 100%; position: relative; }
+  .cover-hold::before {
+    /* the pages behind the board, seen when the cover lifts */
+    content: ''; position: absolute; inset: 1% 0 1% 1.5%; background: #f4f1eb;
+    box-shadow: inset -7px 0 9px -6px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--rule);
+  }
+  .cover {
+    position: relative; display: block; width: 100%; aspect-ratio: 2 / 3; padding: 0; border: 0; cursor: pointer; text-align: left;
+    background: #080808; color: #fff; overflow: hidden; font-size: calc(100cqw / 54);
+    transform-origin: left center; transition: transform 0.7s var(--ease);
+    box-shadow: 0 34px 64px -22px rgba(0, 0, 0, 0.5), 0 12px 24px -12px rgba(0, 0, 0, 0.32);
+  }
+  html[data-theme="dark"] .cover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 34px 64px -22px #000; }
+  .cover:hover, .cover:focus-visible { transform: rotateY(-27deg); }
+  .cover::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; z-index: 2;
+    background: linear-gradient(to bottom, transparent, rgba(180, 140, 100, 0.2) 20%, rgba(180, 140, 100, 0.34) 50%, rgba(180, 140, 100, 0.2) 80%, transparent); }
+  .cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cover-author { position: absolute; left: 4.4em; top: 4.8em; font: 400 0.95em/1 var(--sans); letter-spacing: 0.36em; color: rgba(255, 255, 255, 0.5); }
+  .cover-block { position: absolute; left: 4.4em; right: 4.4em; top: 50%; transform: translateY(-58%); }
+  .cover-title { display: block; font: 400 6.2em/0.95 var(--serif); letter-spacing: -0.016em; }
+  .cover-title span { display: block; margin-bottom: 0.1em; }
+  .cover-title .to { color: rgba(255, 255, 255, 0.25); }
+  .cover-rule { display: block; width: 4em; height: 1px; background: rgba(180, 140, 100, 0.55); margin: 2.4em 0; }
+  .cover-sub { display: block; font: 400 1.35em/1.65 var(--sans); letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.45); }
+
+  .toc { grid-column: 7 / span 6; }
+  .toc h2 { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+  .toc ol { margin-top: 8px; }
+  .toc-fold > summary { display: none; }   /* on a wide screen the list stays open under the heading */
+  .toc li { display: grid; grid-template-columns: 1.7em 1fr; align-items: baseline; padding: 0.4em 0; border-bottom: 1px solid var(--rule-soft); line-height: 1.3; color: var(--ink); }
+  .toc li .n { color: var(--bronze); font-size: 1.0625rem; font-variant-numeric: lining-nums; }
+  .toc li .t { grid-column: 2; }
+  .toc li .l { grid-column: 2; font: 400 0.78125rem/1.5 var(--sans); color: var(--dim); }
+  .toc li > a { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-decoration: none; }
+  .toc li > a::after { content: 'In the sample'; font: 400 0.78125rem/1 var(--sans); color: var(--bronze); }
+  .toc li > a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--bronze); }
+  @media (min-width: 761px) {
+    .toc li { grid-template-columns: 1.7em minmax(0, 5fr) minmax(0, 6fr); column-gap: 12px; }
+    .toc li .l { grid-column: 3; text-align: right; }
+  }
+  .toc-actions { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
+
+  /* ══ Author ══ */
+  .who { padding: var(--space) 0 clamp(72px, 9vw, 120px); }
+  .who-row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: start; }
+  .who-row + .who-row { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--rule); }
+  .who h2 { grid-column: 1 / span 4; }
+  .who-body { grid-column: 6 / span 7; max-width: calc(27 * 1.4375rem); }   /* the key terms' column and measure */
+  .who-body p + p { margin-top: 0.9em; }
+  .who-body .own { color: var(--ink); font-size: 1.4375rem; line-height: 1.42; }
+  .who-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 26px; }
+
+  /* ══ Foot ══ */
+  .foot { border-top: 1px solid var(--rule); padding: 30px 0 44px; color: var(--dim); }
+  .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+
+  /* ══════════════════════════════════════════════════════════
+     The sample reader
+     ══════════════════════════════════════════════════════════ */
+  .reader {
+    --page: #ffffff; --page-ink: #262422; --page-dim: #8a847b; --stage: #0b0b0b;
+    position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; background: var(--stage); color: #cfc8be; overflow: hidden;
+  }
+  html[data-theme="dark"] .reader { --page: #f1ede6; }
+  .reader::backdrop { background: var(--stage); }
+  .reader[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: fade 0.3s var(--ease); }
+  @keyframes fade { from { opacity: 0; } }
+  .reader-bar { display: flex; align-items: center; gap: 12px 22px; padding: 14px clamp(14px, 3vw, 30px); }
+  .reader-bar .name { font-family: var(--serif); font-size: 1.125rem; color: #e8e4df; margin-right: auto; white-space: nowrap; }
+  .reader-bar select, .reader-bar button, .reader-bar a {
+    font: 400 0.8125rem/1 var(--sans); color: #cfc8be; background: none; border: 1px solid #33302c; border-radius: 2px;
+    padding: 9px 12px; cursor: pointer; text-decoration: none;
+  }
+  .reader-bar select { padding-right: 8px; }
+  .reader-bar select option { color: #1a1a1a; background: #fff; }
+  .reader-bar button:hover, .reader-bar a:hover, .reader-bar select:hover { border-color: #8a847b; color: #fff; }
+  .reader-stage { position: relative; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: pan-y; }
+  .reader-foot { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 12px 16px 16px; font: 400 0.8125rem/1 var(--sans); }
+  .reader-foot button { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; background: none; border: 1px solid #33302c; border-radius: 50%; color: #cfc8be; cursor: pointer; }
+  .reader-foot button:hover:not([aria-disabled="true"]) { border-color: #8a847b; color: #fff; }
+  .reader-foot button[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+  .reader-foot svg { width: 14px; height: 14px; }
+  .reader-where { min-width: 15em; text-align: center; font-variant-numeric: lining-nums; }
+
+  .spread { position: relative; display: flex; perspective: 2600px; transition: transform 0.72s cubic-bezier(0.45, 0.05, 0.25, 1); font-size: var(--rfs, 18px); cursor: pointer; }
+  .spread.is-closed { transform: translateX(-25%); }
+  .spread.is-single .slot-l { display: none; }
+  .slot { position: relative; width: var(--pw); height: var(--ph); }
+  .pg { position: absolute; inset: 0; background: var(--page); color: var(--page-ink); overflow: hidden; }
+  .pg.is-verso { box-shadow: inset -20px 0 24px -20px rgba(0, 0, 0, 0.17); }
+  .pg.is-recto { box-shadow: inset 20px 0 24px -20px rgba(0, 0, 0, 0.17); }
+  .pg-none { background: none; box-shadow: none !important; }
+  .pg-inside { background: #17140f; box-shadow: inset -34px 0 44px -30px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important; }
+  .pg-cover { background: #080808; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) !important; container-type: inline-size; }
+  .pg-cover .cover { cursor: inherit; transform: none !important; box-shadow: none; height: 100%; aspect-ratio: auto; }
+  .pg-clip { position: absolute; left: var(--padx); top: var(--padt); width: var(--iw); height: var(--ih); overflow: hidden; }
+  .pg-flow { width: var(--iw); height: var(--ih); column-width: var(--iw); column-gap: var(--cgap); column-fill: auto; }
+  .pg-flow.measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+  .pg-head, .pg-foot { position: absolute; left: var(--padx); right: var(--padx); color: var(--page-dim); font-family: var(--serif); }
+  .pg-head { top: calc(var(--padt) * 0.46); font-size: 0.8em; font-variant-caps: all-small-caps; letter-spacing: 0.09em; }
+  .pg.is-recto .pg-head { text-align: right; }
+  .pg-foot { bottom: calc(var(--padb) * 0.36); text-align: center; font-size: 0.82em; font-variant-numeric: oldstyle-nums; }
+
+  .leaf { position: absolute; top: 0; width: var(--pw); height: var(--ph); transform-style: preserve-3d; z-index: 5; will-change: transform; }
+  .leaf-fwd { left: var(--pw); transform-origin: left center; }
+  .leaf-back { left: 0; transform-origin: right center; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .face-b { transform: rotateY(180deg); }
+  .shade, .cast { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  .shade { background: #000; }
+  .slot-r .cast { background: linear-gradient(to right, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 60%); }
+  .slot-l .cast { background: linear-gradient(to left, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 60%); }
+
+  /* Book typography, shared by the paged view and the scrolling view. */
+  .sample-text { font-family: var(--serif); font-size: 1em; line-height: 1.5; color: var(--page-ink); font-variant-numeric: oldstyle-nums proportional-nums; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+  .sample-text .sec { break-before: column; }
+  .sample-text h2 { font-size: 2.05em; font-weight: 400; line-height: 1.1; font-variant-caps: all-small-caps; letter-spacing: 0.07em; color: #1a1a1a; padding-top: calc(var(--ih, 600px) * 0.16); margin-bottom: 1.1em; break-after: avoid; }
+  .sample-text h2 + .sub { font-style: italic; margin: -1.35em 0 2em; color: var(--page-dim); }
+  .sample-text h3 { font: 400 0.82em/1.3 var(--serif); font-variant-caps: all-small-caps; letter-spacing: 0.1em; color: #8a7060; margin: 1.5em 0 0.5em; break-after: avoid; }
+  .sample-text p { margin: 0; text-align: justify; text-indent: 1.35em; orphans: 2; widows: 2; }
+  .sample-text p.lead, .sample-text p.note, .sample-text p.sub, .sample-text p.epigraph { text-indent: 0; }
+  .sample-text p.epigraph { font-style: italic; margin-bottom: 1.5em; text-align: left; hyphens: manual; }
+  .sample-text hr { border: 0; height: 1.5em; margin: 0; }
+  .sample-text dl { margin: 0; font-size: 0.88em; line-height: 1.42; }
+  .sample-text .term { break-inside: avoid; margin-bottom: 0.62em; }
+  .sample-text dt { font-weight: 500; color: #1a1a1a; }
+  .sample-text dd { margin: 0; }
+  .sample-text p.note { font-size: 0.9em; margin-bottom: 0.6em; text-align: left; }
+  .sample-text .sec[data-sec="contents"] h2 { padding-top: calc(var(--ih, 600px) * 0.07); margin-bottom: 0.9em; }
+  .sample-text .s-toc { margin: 0; padding: 0; list-style: none; }
+  .sample-text .s-toc li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6em; padding: 0.24em 0; line-height: 1.3; break-inside: avoid; }
+  .sample-text .s-toc .n { flex: 0 0 1.5em; color: #8a6e4a; }
+  .sample-text .s-toc .l { margin-left: auto; font: 400 0.6em/1.5 var(--sans); color: var(--page-dim); }
+  .sample-text .s-toc li.fm:last-child { margin-top: 0.5em; }
+  .sample-text .s-end { padding-top: calc(var(--ih, 600px) * 0.4); }
+  .sample-text .s-end p { text-align: center; text-indent: 0; font-style: italic; color: var(--page-dim); }
+
+  .reader-scroll { display: none; overflow-y: auto; background: var(--page); min-height: 0; }
+  .reader-scroll .sample-text { max-width: 34em; margin: 0 auto; padding: 8px clamp(22px, 5vw, 48px) 96px; font-size: clamp(1.125rem, 1.4vw, 1.3125rem); }
+  .reader-scroll .sample-text h2 { padding-top: 2.6em; }
+  .reader-scroll .sample-text .s-end { padding-top: 4em; }
+  .reader.is-scroll .reader-stage, .reader.is-scroll .reader-foot { display: none; }
+  .reader.is-scroll .reader-scroll { display: block; }
+  .reader.is-scroll[open] { grid-template-rows: auto minmax(0, 1fr); }
+
+  /* ══ Smaller screens ══ */
+  @media (max-width: 1000px) {
+    .book-text { grid-column: 1 / span 8; }
+    .book-drawing { grid-column: 6 / span 7; opacity: 0.9; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 1.1875rem; }
+    .top { gap: 16px; }
+    .book { display: block; min-height: 0; position: relative; }
+    /* On a phone the drawing is small and sits beside the stacked title, as tall as it. */
+    .book-drawing { position: absolute; top: calc(0.2 * var(--title)); right: 0; width: min(calc(2.37 * var(--title)), 46%); max-width: none; margin: 0; }
+    /* On a phone the contents roll up behind one button, "Contents". */
+    .toc h2 { display: none; }
+    .toc-fold > summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer;
+      font-size: clamp(2rem, 3.5vw, 2.75rem); line-height: 1.1; color: var(--ink); padding: 0 0 18px; border-bottom: 1px solid var(--rule); }
+    .toc-fold > summary::-webkit-details-marker { display: none; }
+    .toc-fold > summary::after { content: ""; width: 10px; height: 10px; margin-right: 6px; border-right: 1.5px solid var(--bronze); border-bottom: 1.5px solid var(--bronze); transform: translateY(-3px) rotate(45deg); transition: transform 0.25s var(--ease); }
+    .toc-fold[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+    /* On a phone the lenses and the links each fold behind their own button.
+       The switch beside each stays, so colour and lines can be set while folded. */
+    .inst-key-head h3 { display: none; }
+    .inst-fold { display: flex; flex: 1 1 auto; align-items: center; gap: 10px; height: 100%; font: 600 15px/1 var(--sans); color: var(--ink); text-align: left; }
+    .inst-fold::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim); transform: translateY(-1px) rotate(-135deg); transition: transform 0.25s var(--ease); }
+    .inst-key-part.is-folded .inst-fold::after { transform: translateY(-3px) rotate(45deg); }
+    .inst-key-part.is-folded .inst-list, .inst-key-part.is-folded .inst-link-body { display: none; }
+    /* On a phone the section opens showing the whole corner across the screen's width, and two fingers zoom it. */
+    .inst:not(.view-chord) .inst-sheet { height: auto; aspect-ratio: 1200 / 706.67; }
+    /* The diagram on a phone. The whole corner is shown quiet: small dots and no names
+       until two fingers bring it closer (see ink() and NAMES_AT). The chord takes a square sheet. Beside the two tabs
+       that switch the view (above) is a word on how to come closer. */
+    .inst.view-chord .inst-sheet { height: auto; aspect-ratio: 1; }
+    .inst:not(.view-chord) .inst-hint { display: block; margin-left: auto; align-self: center; font-size: 12px; line-height: 1; color: var(--dim); }
+    .inst-scale { bottom: 8px; font-size: 9.5px; }
+    .def h3, .def > p, .pill, .fig-pill figcaption, .cover-hold, .toc, .who h2, .who-body { grid-column: 1 / -1; }
+    .def h3 { margin-bottom: 8px; }
+    .fig-pill figcaption { margin-top: 20px; }
+    .ops { grid-template-columns: 1fr; row-gap: 36px; }
+    .op svg { max-width: 170px; }
+    .glossary dt button { font-size: 1.5rem; }
+    .cover-hold { max-width: 260px; margin: 0 0 52px; }
+    .who h2 { margin-bottom: 18px; }
+    .reader-bar .name { display: none; }
+    .reader-bar select { margin-right: auto; }
+    .reader-where { min-width: 0; flex: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .cover:hover, .cover:focus-visible { transform: none; }
+  }
