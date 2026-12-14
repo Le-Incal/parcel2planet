@@ -3,5 +3,6 @@ CLAUDE.md
 *.local.*
 notes/
 
+dist/
 node_modules/
 .DS_Store

@@ -53,6 +53,7 @@ npm run dev            # serve the page on http://localhost:8000
 npm test               # structure, access, word budget, provenance, color
 npm run check:deploy   # domain, links, what the site serves
 npm run sync           # build index.html from src/ and content/
+npm run build          # write the site to dist/: the page and what it serves, nothing else
 ```
 
 To change what the page says, edit the file in `content/`, run `npm run sync`, then `npm test`. The tests list every quotation that no longer matches.
@@ -72,6 +73,7 @@ content/               the book's text as the page quotes it, the pinned Atlas,
 scripts/figure.js      the drawing of the corner
 scripts/figure-kit.js  the drawing's vocabulary: people, vehicles, plants, hatching
 scripts/sync.js        builds index.html from src/, content/ and the drawing
+scripts/site.js        writes the site to dist/ for hosting
 test/                  the checks
 index.html             the page, as built
 ```
