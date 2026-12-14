@@ -1,0 +1,7 @@
+# Local files stay on the machine they are written on.
+CLAUDE.md
+*.local.*
+notes/
+
+node_modules/
+.DS_Store

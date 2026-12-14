@@ -1,0 +1,13 @@
+{
+  "name": "parcel-to-planet",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Parcel to Planet. The book site.",
+  "scripts": {
+    "test": "node test/structure.test.js && node test/content.test.js",
+    "check:deploy": "node test/deploy.test.js",
+    "sync": "node scripts/sync.js",
+    "figure": "node scripts/figure.js",
+    "dev": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,22 @@
+Parcel to Planet
+Copyright (c) 2026 Kyle MertensMeyer. All rights reserved.
+
+This repository is published so that the work can be read and studied.
+No license is granted to copy, modify, distribute, publish or reuse any
+part of it, in whole or in part, in any form. That covers the text of the
+book, the drawings, the cover, the design of the page, the data and the
+code.
+
+Reading this repository, and viewing or forking it on GitHub as GitHub's
+Terms of Service allow, does not transfer any right in the work.
+
+To quote at length or to reuse any part of it, ask the author for
+permission first.
+
+
+Typefaces
+
+The typefaces in assets/fonts/, which are also embedded in index.html, are
+not the author's work and are not covered by the notice above. EB Garamond,
+Sora and JetBrains Mono are each licensed under the SIL Open Font License,
+Version 1.1. Their copyright notices and the license are in assets/fonts/.

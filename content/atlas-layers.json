@@ -1,0 +1,27 @@
+{
+  "source": "Atlas for Urban Intelligence, from its source: LAYER_COLORS and EDGE_TYPE_COLORS in src/components/ChordView.jsx, at the commit pinned in content/atlas.json.",
+  "layers": [
+    { "atlas": "L0", "lens": "bio-physical", "name": "Bio-Physical", "color": "#8B8682" },
+    { "atlas": "L1", "lens": "observable-reality", "name": "Observable Reality", "color": "#9DACB3" },
+    { "atlas": "L2", "lens": "cyber-physical", "name": "Cyber-Physical", "color": "#C1ED93" },
+    { "atlas": "L3", "lens": "logic-knowledge", "name": "Logic / Knowledge", "color": "#68D3F0" },
+    { "atlas": "L4", "lens": "agentic-intelligence", "name": "Agentic Intelligence", "color": "#BF7BE6" },
+    { "atlas": "L5", "lens": "socio-economic", "name": "Socio-Economic", "color": "#6ECBB1" },
+    { "atlas": "L6", "lens": "governance", "name": "Governance", "color": "#D49174" }
+  ],
+  "types": [
+    { "k": "E", "name": "Energy", "color": "#FFD54F" },
+    { "k": "M", "name": "Memory", "color": "#CE93D8" },
+    { "k": "D", "name": "Data", "color": "#4FC3F7" },
+    { "k": "C", "name": "Constraint", "color": "#EF5350" },
+    { "k": "I", "name": "Intent", "color": "#FF8A65" },
+    { "k": "V", "name": "Validation", "color": "#81C784" },
+    { "k": "R", "name": "Reasoning", "color": "#7986CB" },
+    { "k": "J", "name": "Judgment", "color": "#F48FB1" }
+  ],
+  "operations": [
+    { "k": "A", "name": "Amplify" },
+    { "k": "S", "name": "Suppress" },
+    { "k": "N", "name": "Neutralize" }
+  ]
+}
