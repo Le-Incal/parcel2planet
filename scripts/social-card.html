@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parcel to Planet: social card</title>
+<!-- The image a link preview shows: assets/og-image.png, 1200 x 630.
+     Open this file in a browser at 1200 x 630 and save a screenshot over assets/og-image.png.
+     The title is set as on the page (src/styles.css, .title); the drawing is the title page's own. -->
+<style>
+  @font-face { font-family: "EB Garamond"; font-weight: 400; src: url(../assets/fonts/eb-garamond-400.woff2) format("woff2"); }
+  @font-face { font-family: "Sora"; font-weight: 400; src: url(../assets/fonts/sora-400.woff2) format("woff2"); }
+  :root { --paper: #ffffff; --ink: #1a1a1a; --dim: #746e66; --to: rgba(26, 26, 26, 0.26); --bronze: #8a6e4a; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper); }
+  body { position: relative; font-family: "EB Garamond", serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .words { position: absolute; left: 84px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .title { margin: 0; font-weight: 400; font-size: 136px; line-height: 0.87; letter-spacing: -0.022em; }
+  .title span { display: block; }
+  .title span:first-child { margin-bottom: -0.245em; }
+  .title .to { color: var(--to); }
+  .rule { width: 44px; height: 1px; background: var(--bronze); margin: 34px 0 24px; }
+  .sub { margin: 0; font-size: 28px; line-height: 1.3; font-variant-numeric: oldstyle-nums; }
+  .by { margin: 22px 0 0; font-family: "Sora", sans-serif; font-size: 15px; color: var(--dim); }
+  .drawing { position: absolute; right: -10px; top: -6px; width: 620px; }
+  .hg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hg-line { fill: none; stroke: var(--bronze); stroke-width: 1.35; }
+  .hg-faint { fill: none; stroke: var(--bronze); stroke-width: 1; opacity: 0.55; }
+  .hg-ghost { fill: none; stroke: var(--bronze); stroke-width: 0.85; opacity: 0.34; }
+  .hg-ray { fill: none; stroke: var(--bronze); stroke-width: 1.1; opacity: 0.8; stroke-dasharray: 4 6; }
+  .hg-parcel { fill: var(--bronze); opacity: 0.1; }
+</style>
+</head>
+<body>
+  <div class="drawing">
+    <svg class="hg" viewBox="0 0 700 700" aria-hidden="true">
+      <ellipse class="hg-faint" cx="452" cy="196" rx="176" ry="172" transform="rotate(-12 452 196)"/>
+      <circle class="hg-line" cx="452" cy="196" r="150"/>
+      <path class="hg-line" d="M 411.7 294.7 L 419.0 293.3 L 420.3 297.3 L 413.0 298.7 Z"/>
+      <path class="hg-ghost" d="M -60 580 C 120 440, 460 448, 760 544"/>
+      <path class="hg-parcel" d="M 232 512 L 352 556 L 232 600 L 112 556 Z"/>
+      <path class="hg-line" d="M 232 512 L 352 556 L 232 600 L 112 556 Z"/>
+      <path class="hg-ray" d="M 232 512 L 412.4 295.4"/>
+      <path class="hg-ray" d="M 352 556 L 419.8 296.8"/>
+      <path class="hg-ray" d="M 232 600 L 416.2 298.2"/>
+      <path class="hg-ray" d="M 112 556 L 411.9 295.1"/>
+    </svg>
+  </div>
+  <div class="words">
+    <h1 class="title"><span>Parcel</span><span class="to">to</span><span>Planet</span></h1>
+    <div class="rule"></div>
+    <p class="sub">What’s Invisible, What’s Connected,<br>and How to See It</p>
+    <p class="by">Kyle MertensMeyer</p>
+  </div>
+</body>
+</html>
