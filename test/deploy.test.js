@@ -99,4 +99,19 @@ t.check('each typeface keeps its copyright notice and license, in the repository
   return bad.length === 0 || bad.join('; ');
 });
 
+/* The image a link preview shows is drawn from scripts/social-card.html, which sets the title as the page does: the
+   same line height, and Parcel's line pulled up so the gap above "to" matches the gap below it. */
+t.check('the social card sets the title as the page does', function () {
+  if (!exists('scripts/social-card.html')) { return 'no scripts/social-card.html'; }
+  const card = read('scripts/social-card.html');
+  const styles = read('src/styles.css');
+  const pull = (styles.match(/\.title span:first-child\s*\{\s*margin-bottom:\s*(-[\d.]+em)/) || [])[1];
+  const lh = (styles.match(/\.title\s*\{[^}]*line-height:\s*([\d.]+)/) || [])[1];
+  const bad = [];
+  if (!pull || card.indexOf('margin-bottom: ' + pull) === -1) { bad.push('Parcel is not pulled up as on the page (' + pull + ')'); }
+  if (!lh || !new RegExp('line-height:\\s*' + lh.replace('.', '\\.')).test(card)) { bad.push('the line height is not the page\'s (' + lh + ')'); }
+  if (!/<path class="hg-parcel"/.test(card)) { bad.push('it does not carry the title page\'s drawing'); }
+  return bad.length === 0 || bad.join('; ');
+});
+
 t.done('Ready to deploy.');
