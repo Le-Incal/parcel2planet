@@ -39,22 +39,13 @@ t.check('robots.txt and sitemap.xml name the domain', function () {
     'domain missing';
 });
 
-/* Hosted on GitHub Pages from this repository. Pages takes the custom domain from a CNAME file at the root. */
-t.check('GitHub Pages is told the domain: a CNAME file naming parcel2planet.com', function () {
-  return (exists('CNAME') && read('CNAME').trim() === 'parcel2planet.com') || 'no CNAME file naming parcel2planet.com';
-});
-
-/* GitHub Pages serves every file in a repository unless it is told otherwise. The site is the page and what the
-   page needs, and nothing else: _config.yml keeps the sources out of the built site. */
+/* Cloudflare Pages builds the site from this repository (see the build check below). The repository carries no
+   settings for another host. */
 t.group('What is public');
 
-t.check('the site serves the page and what it needs, not the repository', function () {
-  if (!exists('_config.yml')) { return 'no _config.yml: Pages serves every file in the repository'; }
-  const cfg = read('_config.yml');
-  const out = (cfg.match(/^exclude:\s*\n((?:\s+-\s+.+\n?)+)/m) || ['', ''])[1].split('\n').map(function (l) { return l.replace(/^\s+-\s+/, '').trim(); }).filter(Boolean);
-  const must = ['content', 'src', 'test', 'scripts', '"assets/fonts/*.woff2"', 'README.md', 'package.json'];
-  const served = must.filter(function (x) { return out.indexOf(x) === -1; });
-  return served.length === 0 || 'still served: ' + served.join(', ');
+t.check('the repository carries no settings for another host', function () {
+  const left = ['CNAME', '_config.yml', 'netlify.toml', 'vercel.json'].filter(function (f) { return exists(f); });
+  return left.length === 0 || 'still here: ' + left.join(', ');
 });
 
 /* The README is the repository's public face: it states the rights and spells the author's name as he does. */
