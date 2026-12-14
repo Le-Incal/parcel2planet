@@ -52,7 +52,7 @@ t.check('the site serves the page and what it needs, not the repository', functi
   if (!exists('_config.yml')) { return 'no _config.yml: Pages serves every file in the repository'; }
   const cfg = read('_config.yml');
   const out = (cfg.match(/^exclude:\s*\n((?:\s+-\s+.+\n?)+)/m) || ['', ''])[1].split('\n').map(function (l) { return l.replace(/^\s+-\s+/, '').trim(); }).filter(Boolean);
-  const must = ['content', 'test', 'scripts', '"assets/fonts/*.woff2"', 'README.md', 'package.json'];
+  const must = ['content', 'src', 'test', 'scripts', '"assets/fonts/*.woff2"', 'README.md', 'package.json'];
   const served = must.filter(function (x) { return out.indexOf(x) === -1; });
   return served.length === 0 || 'still served: ' + served.join(', ');
 });

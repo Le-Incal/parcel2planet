@@ -811,4 +811,33 @@ t.check('paging buttons are never truly disabled (a focused disabled button swal
   return !/\.disabled\s*=/.test(js) || 'use aria-disabled so keyboard paging survives the first and last page';
 });
 
+/* ── source ──────────────────────────────────────────────── */
+t.group('Source');
+
+/* index.html is what is served: one file, nothing to fetch. It is built. Its source is a handful of files a reader
+   can open: the markup, the styles, and the script in parts, each part named for what it runs. scripts/sync.js
+   joins them and fills in the generated blocks; the sync check below holds index.html to them. */
+const SRC = ['src/page.html', 'src/styles.css', 'src/page.js', 'src/instrument.js', 'src/terms.js', 'src/cover.js', 'src/reader.js'];
+
+t.check('the page is built from readable source files', function () {
+  const missing = SRC.filter(function (f) { return !exists(f); });
+  if (missing.length) { return 'missing: ' + missing.join(', '); }
+  const page = read('src/page.html');
+  const bad = [];
+  SRC.slice(1).forEach(function (f) {
+    if (page.indexOf('include ' + f) === -1) { bad.push('src/page.html does not include ' + f); }
+    if (html.indexOf(read(f).trim().split('\n')[0]) === -1) { bad.push(f + ' is not in index.html'); }
+  });
+  if (/@font-face|base64,|<path\b/.test(page)) { bad.push('src/page.html carries generated material'); }
+  if (read('src/styles.css').length < 40000 || read('src/instrument.js').length < 60000) { bad.push('the styles or the instrument are not in their files'); }
+  return bad.length === 0 || bad.join('; ');
+});
+
+t.check('index.html is in step with its source', function () {
+  let out = '';
+  try { out = require('child_process').execSync('node scripts/sync.js --check', { cwd: require('path').join(__dirname, '..'), encoding: 'utf8', stdio: 'pipe' }); }
+  catch (e) { return 'index.html is stale: run npm run sync'; }
+  return /in sync/.test(out) || out.trim();
+});
+
 t.done('All structure checks passed.');
