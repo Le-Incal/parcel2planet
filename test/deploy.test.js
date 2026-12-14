@@ -114,4 +114,28 @@ t.check('the social card sets the title as the page does', function () {
   return bad.length === 0 || bad.join('; ');
 });
 
+/* Cloudflare Pages serves only what `npm run build` writes to dist/: the page and what it needs, with the typefaces'
+   licenses. The sources stay in the repository and are never in the build. */
+const SERVED = ['index.html', 'robots.txt', 'sitemap.xml', 'assets/favicon.svg', 'assets/og-image.png', 'assets/translationship.png',
+  'assets/fonts/EB-Garamond-OFL.txt', 'assets/fonts/Sora-OFL.txt', 'assets/fonts/JetBrains-Mono-OFL.txt'];
+
+t.check('the build holds the page and what it needs, and nothing else', function () {
+  if (!exists('scripts/site.js')) { return 'no scripts/site.js'; }
+  const pkg = JSON.parse(read('package.json'));
+  if (!pkg.scripts || pkg.scripts.build !== 'node scripts/site.js') { return 'package.json has no build script'; }
+  const cp = require('child_process'), fsx = require('fs'), px = require('path');
+  const root = px.join(__dirname, '..'), out = px.join(root, 'dist');
+  try { cp.execSync('node scripts/site.js', { cwd: root, stdio: 'pipe' }); } catch (e) { return 'the build fails: ' + String(e.stderr || e).slice(0, 120); }
+  const files = [];
+  (function walk(d, rel) { fsx.readdirSync(d).forEach(function (f) { const p = px.join(d, f), r = rel ? rel + '/' + f : f; if (fsx.statSync(p).isDirectory()) { walk(p, r); } else { files.push(r); } }); })(out, '');
+  const missing = SERVED.filter(function (f) { return files.indexOf(f) === -1; });
+  const extra = files.filter(function (f) { return SERVED.indexOf(f) === -1; });
+  const bad = [];
+  if (missing.length) { bad.push('missing: ' + missing.join(', ')); }
+  if (extra.length) { bad.push('should not be served: ' + extra.join(', ')); }
+  if (fsx.existsSync(px.join(out, 'index.html')) && fsx.readFileSync(px.join(out, 'index.html'), 'utf8') !== html) { bad.push('dist/index.html is not index.html'); }
+  if (!/^dist\/$/m.test(read('.gitignore'))) { bad.push('.gitignore does not ignore dist/'); }
+  return bad.length === 0 || bad.join('; ');
+});
+
 t.done('Ready to deploy.');
