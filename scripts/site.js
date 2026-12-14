@@ -29,4 +29,6 @@ SERVED.forEach(function (f) {
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.copyFileSync(path.join(ROOT, f), to);
 });
-console.log('dist/ holds ' + SERVED.length + ' files.');
+// A missing address answers 404 with a short page that leads home.
+fs.copyFileSync(path.join(ROOT, 'src/404.html'), path.join(OUT, '404.html'));
+console.log('dist/ holds ' + (SERVED.length + 1) + ' files.');
